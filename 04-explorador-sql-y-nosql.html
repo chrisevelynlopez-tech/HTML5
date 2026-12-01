@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Esto es un título y aquí se pone: Workbench de Consultas SQL, NoSQL y Big Data (Trino / Spark / MongoDB / Neo4j)</title>
+	<!-- #aquí se conecta con CSS: editor monoespaciado con números de línea, resaltado de palabras clave SQL/Cypher y tabla con scroll virtualizado -->
+	<!-- #aquí se conecta con JavaScript: Monaco Editor / CodeMirror para autocompletado de esquemas y botón de descarga CSV/Parquet -->
+</head>
+<body>
+	<header>
+		<nav aria-label="Navegación global">
+			<a href="index.html">&larr; Portal Maestro</a> |
+			<a href="03-catalogo-datos-y-gobernanza.html">&larr; Catálogo y Gobernanza</a> |
+			<a href="05-notebook-eda-y-estadistica.html">Siguiente: Notebook EDA y Estadística &rarr;</a>
+		</nav>
+		<h1>Workbench Unificado de Bases de Datos Relacionales (SQL), NoSQL y Big Data</h1>
+		<p>
+			Entorno del Senior Data Scientist para consultar Data Warehouses columnares, clústeres Spark/Trino, documentos JSON (MongoDB) y grafos de relaciones (Neo4j).
+		</p>
+	</header>
+
+	<main>
+		<aside aria-label="Explorador de esquemas y motores">
+			<h2>Motores Disponibles</h2>
+			<ul>
+				<li><strong>Relacional / OLAP:</strong> PostgreSQL 17, ClickHouse, Snowflake, BigQuery, Trino</li>
+				<li><strong>NoSQL Documental / Clave-Valor:</strong> MongoDB Atlas, Redis Vector</li>
+				<li><strong>NoSQL Grafos:</strong> Neo4j (detección de anillos de fraude)</li>
+				<li><strong>Big Data Distribuido:</strong> Apache Spark SQL sobre Iceberg/Delta Lake</li>
+			</ul>
+		</aside>
+
+		<section aria-labelledby="editor-consultas">
+			<h2 id="editor-consultas">1. Editor de Consultas Multi-Motor</h2>
+			<!-- #aquí se conecta con SQL / Motor Distribudo: POST /api/v1/query/execute envía el AST/texto al coordinador Trino, Spark Thrift Server o MongoDB Aggregation Pipeline -->
+			<form action="/api/v1/query/execute" method="post">
+				<fieldset>
+					<legend>Parámetros de Ejecución</legend>
+					<p>
+						<label for="engine">Motor de Ejecución:</label>
+						<select id="engine" name="engine">
+							<option value="trino">Trino (Lakehouse SQL Federado)</option>
+							<option value="spark">Apache Spark SQL (Clúster 32 nodos)</option>
+							<option value="postgres">PostgreSQL 17 + pgvector</option>
+							<option value="mongodb">MongoDB Aggregation (MQL JSON)</option>
+							<option value="neo4j">Neo4j Cypher (Grafos)</option>
+						</select>
+						<label for="limit-rows">Límite de filas en vista previa:</label>
+						<input type="number" id="limit-rows" name="limit" value="1000" min="10" max="100000">
+					</p>
+					<p>
+						<label for="query-box">Consulta (preserva espacios, tabulaciones y saltos de línea gracias a <code>&lt;textarea&gt;</code>):</label><br>
+						<textarea id="query-box" name="query" rows="12" cols="95">-- #aquí se conecta con SQL: Análisis de cohorte, retención y LTV con funciones ventana (Window Functions)
+WITH base_clientes AS (
+	SELECT
+		cliente_id,
+		segmento_demografico,
+		DATE_TRUNC('month', primera_compra) AS cohorte_mes,
+		SUM(monto_mxn) OVER (PARTITION BY cliente_id) AS ltv_acumulado,
+		ROW_NUMBER() OVER (PARTITION BY cliente_id ORDER BY fecha_evento DESC) AS rn
+	FROM gold.transacciones_comerciales
+	WHERE fecha_evento &gt;= DATE '2026-01-01'
+)
+SELECT
+	segmento_demografico,
+	cohorte_mes,
+	COUNT(*) AS clientes_activos,
+	APPROX_PERCENTILE(ltv_acumulado, 0.5) AS mediana_ltv,
+	AVG(ltv_acumulado) AS promedio_ltv
+FROM base_clientes
+WHERE rn = 1
+GROUP BY 1, 2
+ORDER BY cohorte_mes DESC, mediana_ltv DESC;</textarea>
+					</p>
+					<p>
+						<button type="submit">Ejecutar Consulta (<kbd>Ctrl</kbd>+<kbd>Enter</kbd>)</button>
+						<button type="reset">Restaurar Plantilla</button>
+					</p>
+				</fieldset>
+			</form>
+		</section>
+
+		<hr>
+
+		<section aria-labelledby="resultados-sql">
+			<h2 id="resultados-sql">2. Tabla de Resultados y Plan de Ejecución</h2>
+			<p>
+				Tiempo de ejecución: <data value="1.48">1.48 s</data> |
+				Datos escaneados: <data value="4280000000">4.28 GB</data> (formato Parquet particionado) |
+				Filas devueltas: <data value="4">4</data>.
+			</p>
+
+			<table border="1">
+				<caption>Resultados de Cohortes y Valor de Vida del Cliente (LTV)</caption>
+				<colgroup>
+					<col>
+					<col>
+					<col>
+					<col>
+					<col>
+				</colgroup>
+				<thead>
+					<tr>
+						<th scope="col"><code>segmento_demografico</code></th>
+						<th scope="col"><code>cohorte_mes</code></th>
+						<th scope="col"><code>clientes_activos</code></th>
+						<th scope="col"><code>mediana_ltv</code> (MXN)</th>
+						<th scope="col"><code>promedio_ltv</code> (MXN)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>Urbano 25-34</td>
+						<td><time datetime="2026-10">2026-10</time></td>
+						<td><data value="48210">48,210</data></td>
+						<td><data value="3420.50">$3,420.50</data></td>
+						<td><data value="4190.12">$4,190.12</data></td>
+					</tr>
+					<tr>
+						<td>Urbano 35-44</td>
+						<td><time datetime="2026-10">2026-10</time></td>
+						<td><data value="39105">39,105</data></td>
+						<td><data value="5180.00">$5,180.00</data></td>
+						<td><data value="6840.75">$6,840.75</data></td>
+					</tr>
+					<tr>
+						<td>Metropolitano 18-24</td>
+						<td><time datetime="2026-09">2026-09</time></td>
+						<td><data value="27400">27,400</data></td>
+						<td><data value="1890.20">$1,890.20</data></td>
+						<td><data value="2310.40">$2,310.40</data></td>
+					</tr>
+				</tbody>
+				<tfoot>
+					<tr>
+						<th scope="row" colspan="2">Total / Promedio Ponderado</th>
+						<td><data value="114715">114,715</data></td>
+						<td>&mdash;</td>
+						<td><data value="4648.62">$4,648.62</data></td>
+					</tr>
+				</tfoot>
+			</table>
+
+			<details>
+				<summary>Inspeccionar Plan de Ejecución Físico (<code>EXPLAIN ANALYZE</code>)</summary>
+				<!-- #aquí va el algoritmo: Optimización de consultas basada en costos (Cost-Based Optimizer) con Predicate Pushdown y Partition Pruning -->
+				<pre><code>Fragment 0 [SINGLE]
+    Output layout: [segmento_demografico, cohorte_mes, count, approx_percentile, avg]
+    - TopN[limit = 1000] -> cost: 0.12s
+Fragment 1 [HASH]
+    - Aggregate(FINAL) -> CPU: 410ms, Input: 114,715 rows
+    - Partition Pruning: scanned 11 of 120 partitions (fecha_evento &gt;= 2026-01-01)
+    - Parquet Predicate Pushdown: skipped 78% row groups via Min/Max statistics</code></pre>
+			</details>
+		</section>
+
+		<hr>
+
+		<section aria-labelledby="ejemplo-nosql">
+			<h2 id="ejemplo-nosql">3. Referencia Rápida NoSQL (MongoDB &amp; Neo4j Cypher)</h2>
+			<details>
+				<summary>Ver consulta equivalente de Pipeline en MongoDB (JSON) y Grafo de Fraude en Neo4j (Cypher)</summary>
+				<!-- #aquí se conecta con NoSQL MongoDB Driver (pymongo) y Neo4j Bolt Driver -->
+				<pre><code>// MongoDB Aggregation Pipeline: eventos semiestructurados de clics en app móvil
+db.clickstream_events.aggregate([
+  { $match: { event_type: "checkout_abandon", timestamp: { $gte: ISODate("2026-11-01") } } },
+  { $group: { _id: "$device_os", total_abandons: { $sum: 1 }, avg_cart_value: { $avg: "$cart.total" } } }
+]);
+
+// Neo4j Cypher: detección de anillos de fraude financiero (camino de longitud 2 a 4)
+MATCH (c1:Cliente)-[:COMPARTE_DISPOSITIVO|MISMA_TARJETA*2..4]-(c2:Cliente)
+WHERE c1.riesgo_score &gt; 0.85 AND c1 &lt;&gt; c2
+RETURN c1.id, c2.id, length(p) AS distancia_grafo;</code></pre>
+			</details>
+		</section>
+	</main>
+
+	<footer>
+		<hr>
+		<p><small><a href="index.html">Portal Maestro</a> | Workbench SQL, NoSQL y Big Data (HTML5 Puro)</small></p>
+	</footer>
+</body>
+</html>

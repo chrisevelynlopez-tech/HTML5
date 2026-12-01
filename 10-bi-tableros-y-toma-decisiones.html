@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Esto es un título y aquí se pone: Tablero Ejecutivo de BI y Toma de Decisiones Estratégicas por Sector</title>
+	<!-- #aquí se conecta con CSS: layout tipo Dashboard ejecutivo (KPI cards en Grid, filtros fijos arriba y tipografía de alto contraste) -->
+	<!-- #aquí se conecta con JavaScript: filtros cruzados (Cross-Filtering) entre gráficas y exportación a PDF/Excel -->
+</head>
+<body>
+	<header>
+		<nav aria-label="Navegación global">
+			<a href="index.html">&larr; Portal Maestro</a> |
+			<a href="09-optimizacion-investigacion-operaciones.html">&larr; Optimización</a> |
+			<a href="11-etiquetado-datos-y-human-in-the-loop.html">Siguiente: Etiquetado &amp; RLHF &rarr;</a>
+		</nav>
+		<h1>Tablero Ejecutivo de Inteligencia de Negocio (BI) y Toma de Decisiones</h1>
+		<p>
+			Capa final de comunicación hacia directivos, médicos, mercadólogos y tomadores de decisiones públicas, cubriendo todos los sectores laborales de la Ingeniería en Ciencia de Datos.
+		</p>
+	</header>
+
+	<main>
+		<!-- Filtros Globales -->
+		<section aria-labelledby="filtros-bi">
+			<h2 id="filtros-bi">Filtros Estratégicos</h2>
+			<!-- #aquí se conecta con SQL (Cube.js / Superset / Metabase): SELECT ... WHERE fecha BETWEEN :inicio AND :fin AND region = :region -->
+			<form action="/bi/refresh" method="get">
+				<label for="fecha-inicio">Desde:</label>
+				<input type="date" id="fecha-inicio" name="start_date" value="2026-01-01">
+				<label for="fecha-fin">Hasta:</label>
+				<input type="date" id="fecha-fin" name="end_date" value="2026-12-01">
+				<label for="region">Región:</label>
+				<select id="region" name="region">
+					<option value="nacional">Nacional (Todas)</option>
+					<option value="norte">Norte</option>
+					<option value="centro">Centro</option>
+					<option value="sur">Sur-Sureste</option>
+				</select>
+				<button type="submit">Actualizar Tablero</button>
+			</form>
+		</section>
+
+		<hr>
+
+		<!-- Sector 1: Privado / Producción / Comercial -->
+		<article aria-labelledby="sector-privado">
+			<h2 id="sector-privado">1. Sector Privado: Producción, Operaciones y Ventas Comerciales</h2>
+			<!-- #aquí va el algoritmo: Modelo de mantenimiento predictivo (Survival Analysis / Weibull) + Pronóstico de demanda (Prophet / LightGBM) -->
+			<dl>
+				<dt>Efectividad Global de Equipos (<abbr title="Overall Equipment Effectiveness">OEE</abbr>)</dt>
+				<dd><data value="0.874">87.4%</data> (+3.2 pp vs trimestre anterior)</dd>
+				<dt>Ahorro por Mantenimiento Predictivo</dt>
+				<dd><data value="4850000">$4,850,000 MXN</data> en paros no programados evitados.</dd>
+			</dl>
+		</article>
+
+		<hr>
+
+		<!-- Sector 2: Mercadotecnia y Comportamiento de Consumidores -->
+		<article aria-labelledby="sector-marketing">
+			<h2 id="sector-marketing">2. Mercadotecnia: Comportamiento de Consumidores y Retención</h2>
+			<!-- #aquí va el algoritmo: Modelos Uplift Modeling (Causal ML) para decidir a quién enviar incentivo sin gastar en quienes igual comprarían -->
+			<table border="1">
+				<caption>Segmentación Conductual y Riesgo de Abandono (Churn)</caption>
+				<thead>
+					<tr>
+						<th scope="col">Segmento RFM</th>
+						<th scope="col">Tamaño</th>
+						<th scope="col">Probabilidad Media de Churn</th>
+						<th scope="col">Acción Recomendada</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row">Campeones Leales</th>
+						<td><data value="18400">18,400</data></td>
+						<td><meter value="0.06" min="0" max="1">6%</meter> 6%</td>
+						<td>Acceso anticipado (sin descuento agresivo)</td>
+					</tr>
+					<tr>
+						<th scope="row">En Riesgo de Fuga (Alto Valor)</th>
+						<td><data value="4120">4,120</data></td>
+						<td><meter value="0.74" min="0" max="1">74%</meter> <strong>74%</strong></td>
+						<td>Campaña de retención personalizada (<abbr title="Return on Investment">ROI</abbr> esperado 4.2x)</td>
+					</tr>
+				</tbody>
+			</table>
+		</article>
+
+		<hr>
+
+		<!-- Sector 3: Sector Salud -->
+		<article aria-labelledby="sector-salud">
+			<h2 id="sector-salud">3. Sector Salud: Analítica Clínica y Datos de Pacientes</h2>
+			<!-- #aquí va el algoritmo: Regresión de Cox (Riesgos Proporcionales) para estimar tiempo hasta reingreso hospitalario -->
+			<p>
+				Tasa de detección temprana de sepsis en UCI mediante alerta predictiva ML:
+				<strong><data value="0.91">91%</data> de sensibilidad</strong> con anticipación mediana de <time datetime="PT4H30M">4 horas 30 minutos</time>.
+			</p>
+		</article>
+
+		<hr>
+
+		<!-- Sector 4: Sector Público y Demográfico -->
+		<article aria-labelledby="sector-demografico">
+			<h2 id="sector-demografico">4. Sector Público y Demográfico: Comportamiento Poblacional</h2>
+			<!-- #aquí va el algoritmo: Econometría Espacial (Moran's I / Kriging) y análisis demográfico de series censales -->
+			<p>
+				Índice de accesibilidad a servicios públicos calculado sobre <data value="64200">64,200</data> Áreas Geoestadísticas Básicas (<abbr title="Área Geoestadística Básica">AGEB</abbr>):
+				brecha reducida en <data value="14.5">14.5%</data> tras reubicación óptima de clínicas móviles.
+			</p>
+			<figure>
+				<!-- #aquí se conecta con JavaScript (Mapbox / Deck.gl / Leaflet): mapa coroplético interactivo por municipio/AGEB -->
+				<canvas id="mapa-demografico" width="600" height="240">
+					Mapa coroplético de densidad poblacional y ocurrencia de eventos (requiere JavaScript para renderizado geoespacial).
+				</canvas>
+				<figcaption>Figura 1: Distribución espacial de eventos demográficos por municipio (Capa GeoJSON).</figcaption>
+			</figure>
+		</article>
+	</main>
+
+	<footer>
+		<hr>
+		<p><small><a href="index.html">Portal Maestro</a> | Tablero Ejecutivo de BI y Decisiones (HTML5 Puro)</small></p>
+	</footer>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Esto es un título y aquí se pone: Laboratorio de Machine Learning, Deep Learning, Redes Neuronales y NLP</title>
+	<!-- #aquí se conecta con CSS: cuadrícula de comparación de experimentos (MLflow/W&B), mapas de calor para matriz de confusión y barra lateral de hiperparámetros -->
+	<!-- #aquí se conecta con JavaScript: gráficas de pérdida (Train vs Validation Loss por época), curvas ROC/PR y resaltado de tokens de atención (Attention Maps) -->
+</head>
+<body>
+	<header>
+		<nav aria-label="Navegación global">
+			<a href="index.html">&larr; Portal Maestro</a> |
+			<a href="05-notebook-eda-y-estadistica.html">&larr; Notebook EDA</a> |
+			<a href="07-feature-store-y-model-registry.html">Siguiente: Feature Store &amp; Registry &rarr;</a>
+		</nav>
+		<h1>Laboratorio de Inteligencia Artificial, Machine Learning, Deep Learning y NLP</h1>
+		<p>
+			Plataforma de experimentación para entrenar, evaluar y comparar modelos supervisados, no supervisados, redes neuronales profundas (CNN, RNN, Transformers) y modelos de lenguaje (<abbr title="Natural Language Processing">NLP</abbr>).
+		</p>
+	</header>
+
+	<main>
+		<!-- 1. Configurador de Entrenamiento -->
+		<section aria-labelledby="config-experimento">
+			<h2 id="config-experimento">1. Lanzador de Experimentos e Hiperparámetros</h2>
+			<!-- #aquí se conecta con Backend Python (PyTorch / JAX / Scikit-Learn / XGBoost / HuggingFace Transformers) orquestado con Optuna para búsqueda Bayesiana de hiperparámetros -->
+			<form action="/api/v1/experiments/train" method="post">
+				<fieldset>
+					<legend>Configuración del Modelo y Arquitectura Neuronal</legend>
+					<p>
+						<label for="exp-name">Nombre del experimento:</label>
+						<input type="text" id="exp-name" name="exp_name" value="churn_transformer_tabular_v5" required>
+					</p>
+					<p>
+						<label for="model-family">Familia de Algoritmo:</label>
+						<select id="model-family" name="algorithm">
+							<optgroup label="Aprendizaje Automático Clásico (ML)">
+								<option value="xgboost">XGBoost (Gradient Boosted Trees)</option>
+								<option value="lightgbm">LightGBM (Histogram-based GBDT)</option>
+								<option value="isolation_forest">Isolation Forest (Detección de Anomalías)</option>
+								<option value="hdbscan">HDBSCAN (Clustering basado en densidad)</option>
+							</optgroup>
+							<optgroup label="Aprendizaje Profundo (Deep Learning &amp; Redes Neuronales)">
+								<option value="mlp">MLP Tabular con Residual Connections</option>
+								<option value="resnet50">ResNet-50 (Visión por Computadora)</option>
+								<option value="transformer_nlp">Encoder Transformer / BERT Español (NLP)</option>
+								<option value="lstm_ts">Bi-LSTM + Attention (Series Temporales)</option>
+							</optgroup>
+						</select>
+					</p>
+					<p>
+						<label for="learning-rate">Tasa de aprendizaje (<var>&eta;</var> / Learning Rate):</label>
+						<input type="number" id="learning-rate" name="lr" step="0.0001" min="0.00001" max="1" value="0.0003">
+						<label for="epochs">Épocas máximas:</label>
+						<input type="number" id="epochs" name="epochs" min="1" max="1000" value="50">
+					</p>
+					<p>
+						<label for="dropout">Dropout de regularización (0.0 a 0.8):</label>
+						<input type="range" id="dropout" name="dropout" min="0" max="0.8" step="0.05" value="0.25">
+						<output name="dropout_out" for="dropout">0.25</output>
+					</p>
+					<p>
+						<label for="loss-fn">Función de Pérdida:</label>
+						<select id="loss-fn" name="loss">
+							<option value="bce">Binary Cross-Entropy (Log Loss)</option>
+							<option value="focal">Focal Loss (Clases desbalanceadas)</option>
+							<option value="huber">Huber Loss (Regresión robusta a outliers)</option>
+						</select>
+					</p>
+					<button type="submit">Enviar Job de Entrenamiento a Clúster GPU</button>
+				</fieldset>
+			</form>
+		</section>
+
+		<hr>
+
+		<!-- 2. Seguimiento en Curso y Comparación de Corridas -->
+		<section aria-labelledby="tracking-mlflow">
+			<h2 id="tracking-mlflow">2. Seguimiento de Corridas (Experiment Tracking)</h2>
+			<p>
+				Corrida activa: <code>run_9f82c1</code> (Época 38 de 50) &mdash;
+				Progreso: <progress value="76" max="100">76%</progress> |
+				Early Stopping Patience: 3/10.
+			</p>
+			<table border="1">
+				<caption>Comparativa de Experimentos (Validación Cruzada Estratificada 5-Fold)</caption>
+				<thead>
+					<tr>
+						<th scope="col">Run ID</th>
+						<th scope="col">Algoritmo</th>
+						<th scope="col"><abbr title="Area Under the ROC Curve">ROC-AUC</abbr></th>
+						<th scope="col"><abbr title="Precision-Recall AUC">PR-AUC</abbr></th>
+						<th scope="col">F1-Score</th>
+						<th scope="col">Log Loss</th>
+						<th scope="col">Latencia Inferencia</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row"><code>run_9f82c1</code></th>
+						<td>LightGBM + Optuna (100 trials)</td>
+						<td><data value="0.942"><strong>0.942</strong></data></td>
+						<td><data value="0.861"><strong>0.861</strong></data></td>
+						<td><data value="0.824">0.824</data></td>
+						<td><data value="0.214">0.214</data></td>
+						<td><data value="4.2">4.2 ms</data></td>
+					</tr>
+					<tr>
+						<th scope="row"><code>run_7a11b0</code></th>
+						<td>XGBoost (depth=6, gamma=1.2)</td>
+						<td><data value="0.938">0.938</data></td>
+						<td><data value="0.850">0.850</data></td>
+						<td><data value="0.818">0.818</data></td>
+						<td><data value="0.225">0.225</data></td>
+						<td><data value="6.8">6.8 ms</data></td>
+					</tr>
+					<tr>
+						<th scope="row"><code>run_4c09e2</code></th>
+						<td>MLP Tabular PyTorch (3 capas + BatchNorm)</td>
+						<td><data value="0.915">0.915</data></td>
+						<td><data value="0.802">0.802</data></td>
+						<td><data value="0.785">0.785</data></td>
+						<td><data value="0.268">0.268</data></td>
+						<td><data value="11.5">11.5 ms</data></td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<hr>
+
+		<!-- 3. Matriz de Confusión y Explicabilidad (SHAP) -->
+		<section aria-labelledby="evaluacion-shap">
+			<h2 id="evaluacion-shap">3. Matriz de Confusión y Explicabilidad (<abbr title="SHapley Additive exPlanations">SHAP</abbr>)</h2>
+			<!-- #aquí va el algoritmo: Cálculo exacto de valores de Shapley (TreeSHAP) para explicar contribuciones marginales por feature -->
+			<table border="1">
+				<caption>Matriz de Confusión en Conjunto de Prueba (Test Set, <var>n</var> = 20,000)</caption>
+				<thead>
+					<tr>
+						<th scope="col">Real \ Predicción</th>
+						<th scope="col">Predicho: No Churn (0)</th>
+						<th scope="col">Predicho: Churn (1)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row">Real: No Churn (0)</th>
+						<td><data value="16920">16,920</data> (Verdaderos Negativos)</td>
+						<td><data value="480">480</data> (Falsos Positivos)</td>
+					</tr>
+					<tr>
+						<th scope="row">Real: Churn (1)</th>
+						<td><data value="410">410</data> (Falsos Negativos)</td>
+						<td><data value="2190">2,190</data> (Verdaderos Positivos)</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<hr>
+
+		<!-- 4. Módulo de NLP: Tokenización, NER y Embeddings -->
+		<section aria-labelledby="modulo-nlp">
+			<h2 id="modulo-nlp">4. Inspector de Procesamiento de Lenguaje Natural (NLP &amp; LLMs)</h2>
+			<!-- #aquí va el algoritmo: Tokenización Byte-Pair Encoding (BPE) + Named Entity Recognition (NER) con Transformer Bi-direccional + Similitud Coseno en espacio vectorial -->
+			<article>
+				<h3>Ejemplo de Extracción de Entidades (NER) sobre Queja de Cliente</h3>
+				<blockquote cite="internal://tickets/99102">
+					El cliente <mark title="ENTIDAD: PERSONA">Carlos Mendoza</mark> reportó el día
+					<mark title="ENTIDAD: FECHA"><time datetime="2026-11-28">28 de noviembre</time></mark>
+					un cargo duplicado de <mark title="ENTIDAD: DINERO">$4,590.00 MXN</mark> en la sucursal
+					<mark title="ENTIDAD: LUGAR">Monterrey Centro</mark>.
+				</blockquote>
+				<p>
+					Sentimiento predicho: <strong>Negativo</strong> (Confianza: <meter value="0.93" min="0" max="1">93%</meter> 93%) |
+					Similitud coseno con intención <code>reembolso_urgente</code>: <data value="0.894">0.894</data>.
+				</p>
+			</article>
+		</section>
+	</main>
+
+	<footer>
+		<hr>
+		<p><small><a href="index.html">Portal Maestro</a> | Laboratorio ML, Deep Learning y NLP (HTML5 Puro)</small></p>
+	</footer>
+</body>
+</html>

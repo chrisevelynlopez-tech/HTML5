@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Esto es un título y aquí se pone: Consola de Ingesta, Pipelines ETL/ELT, IoT y Orquestación DAG</title>
+	<!-- #aquí se conecta con CSS: estilos de tarjetas de estado de DAGs (verde éxito, rojo fallo, amarillo en cola) y grafo visual de dependencias -->
+	<!-- #aquí se conecta con JavaScript: WebSocket / Server-Sent Events (SSE) para refrescar logs de Airflow/Dagster y telemetría IoT sin recargar la página -->
+</head>
+<body>
+	<header>
+		<nav aria-label="Navegación global">
+			<a href="index.html">&larr; Portal Maestro</a> |
+			<a href="01-diccionario-anatomia-html5.html">Enciclopedia HTML5</a> |
+			<a href="03-catalogo-datos-y-gobernanza.html">Siguiente: Catálogo y Gobernanza &rarr;</a>
+		</nav>
+		<h1>Consola de Ingesta de Datos, Pipelines ETL/ELT y Flujos IoT</h1>
+		<p>
+			Aplicación usada por el <strong>Ingeniero en Ciencia de Datos Senior</strong> para ingestar archivos batch (CSV, Parquet, Avro, JSONL),
+			conectar sensores del <abbr title="Internet de las Cosas">IoT</abbr> vía Kafka/MQTT y orquestar Grafos Acíclicos Dirigidos (<abbr title="Directed Acyclic Graph">DAG</abbr>).
+		</p>
+	</header>
+
+	<main>
+		<!-- Sección 1: Carga Manual y Batch -->
+		<section aria-labelledby="ingesta-batch">
+			<h2 id="ingesta-batch">1. Ingesta Batch y Validación de Esquemas (Data Lakehouse Bronze)</h2>
+			<!-- #aquí se conecta con Backend Python (FastAPI + PyArrow / Polars / Great Expectations) mediante multipart/form-data -->
+			<form action="/api/v1/ingest/upload" method="post" enctype="multipart/form-data">
+				<fieldset>
+					<legend>Cargar Dataset hacia Capa Bronze (S3 / GCS / MinIO)</legend>
+					<p>
+						<label for="dataset-file">Archivo fuente (CSV, Parquet, JSONL, Avro):</label>
+						<input type="file" id="dataset-file" name="dataset_file" accept=".csv,.parquet,.jsonl,.avro" multiple required>
+					</p>
+					<p>
+						<label for="target-domain">Dominio de negocio:</label>
+						<select id="target-domain" name="domain" required>
+							<option value="">-- Seleccionar dominio --</option>
+							<option value="comercial">Sector Privado: Ventas y Producción</option>
+							<option value="marketing">Mercadotecnia: Comportamiento de Consumidores</option>
+							<option value="salud">Sector Salud: Registros Clínicos Anonimizados</option>
+							<option value="demografia">Sector Público y Demográfico</option>
+							<option value="iot">Telemetría IoT Industrial</option>
+						</select>
+					</p>
+					<p>
+						<label for="delimiter">Delimitador (solo CSV/TSV):</label>
+						<select id="delimiter" name="delimiter">
+							<option value=",">Coma (,)</option>
+							<option value="&#9;">Tabulación (\t)</option>
+							<option value="|">Pipe (|)</option>
+							<option value=";">Punto y coma (;)</option>
+						</select>
+					</p>
+					<p>
+						<label for="encoding">Codificación de bytes:</label>
+						<input type="text" id="encoding" name="encoding" value="UTF-8" list="encodings-list">
+						<datalist id="encodings-list">
+							<option value="UTF-8">
+							<option value="ISO-8859-1">
+							<option value="UTF-16">
+						</datalist>
+					</p>
+					<p>
+						<input type="checkbox" id="validate-schema" name="validate_schema" checked>
+						<label for="validate-schema">Ejecutar contrato de datos y detección de nulos antes de escribir en Parquet</label>
+					</p>
+					<button type="submit">Iniciar Ingesta y Validación</button>
+				</fieldset>
+			</form>
+		</section>
+
+		<hr>
+
+		<!-- Sección 2: Conectores IoT y Streaming -->
+		<section aria-labelledby="streaming-iot">
+			<h2 id="streaming-iot">2. Conectores en Tiempo Real (Kafka / MQTT / Sensores IoT)</h2>
+			<!-- #aquí va el algoritmo: Ventana deslizante (Sliding Window Aggregation) en Apache Flink / Spark Structured Streaming para detectar lecturas fuera de rango (Z-score > 3) -->
+			<!-- #aquí se conecta con SQL: INSERT INTO bronze.iot_telemetry_events SELECT device_id, ts, payload FROM kafka_source -->
+			<table border="1">
+				<caption>Estado de Tópicos de Streaming e Ingesta IoT</caption>
+				<thead>
+					<tr>
+						<th scope="col">Conector / Tópico</th>
+						<th scope="col">Protocolo</th>
+						<th scope="col">Tasa de Eventos</th>
+						<th scope="col">Lag del Consumidor</th>
+						<th scope="col">Salud de Buffer</th>
+						<th scope="col">Último Heartbeat</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row"><code>iot.planta_norte.vibracion_motores</code></th>
+						<td>MQTT &rarr; Kafka</td>
+						<td><data value="14500">14,500 msg/s</data></td>
+						<td><data value="120">120 ms</data></td>
+						<td><meter value="0.24" min="0" max="1" low="0.5" high="0.8" optimum="0.2">24%</meter> (24%)</td>
+						<td><time datetime="2026-12-01T11:02:55-06:00">11:02:55</time></td>
+					</tr>
+					<tr>
+						<th scope="row"><code>pos.retail.transacciones_en_vivo</code></th>
+						<td>Debezium CDC (PostgreSQL)</td>
+						<td><data value="3200">3,200 msg/s</data></td>
+						<td><data value="45">45 ms</data></td>
+						<td><meter value="0.12" min="0" max="1" low="0.5" high="0.8" optimum="0.2">12%</meter> (12%)</td>
+						<td><time datetime="2026-12-01T11:02:58-06:00">11:02:58</time></td>
+					</tr>
+					<tr>
+						<th scope="row"><code>salud.monitores_uci.signos_vitales</code></th>
+						<td>HL7 FHIR Stream</td>
+						<td><data value="890">890 msg/s</data></td>
+						<td><data value="980">980 ms</data></td>
+						<td><meter value="0.82" min="0" max="1" low="0.5" high="0.8" optimum="0.2">82%</meter> (82% - Alerta)</td>
+						<td><time datetime="2026-12-01T11:02:50-06:00">11:02:50</time></td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<hr>
+
+		<!-- Sección 3: Orquestador de DAGs -->
+		<section aria-labelledby="orquestacion-dags">
+			<h2 id="orquestacion-dags">3. Orquestación de Pipelines (DAGs ETL/ELT)</h2>
+			<article>
+				<h3>DAG: <code>pipeline_medallion_clientes_diario</code></h3>
+				<p>
+					Programación CRON: <code>0 2 * * *</code> |
+					Progreso del lote actual: <progress value="75" max="100">75%</progress> (3 de 4 tareas completadas)
+				</p>
+				<ol>
+					<li><strong>Extract (Airbyte / Python):</strong> Extracción incremental desde ERP y CRM &mdash; <em>Completado</em> (<time datetime="PT4M12S">4m 12s</time>).</li>
+					<li><strong>Clean &amp; Deduplicate (Spark / Polars):</strong> Deduplicación probabilística (Record Linkage) y normalización UTF-8 &mdash; <em>Completado</em> (<time datetime="PT7M05S">7m 05s</time>).</li>
+					<li><strong>Transform Silver &rarr; Gold (dbt + SQL):</strong> Modelos dimensionales estrella y agregaciones RFM &mdash; <em>Completado</em> (<time datetime="PT3M40S">3m 40s</time>).</li>
+					<li><strong>Quality Gate &amp; Publish:</strong> Verificación de distribución de nulos &lt; 0.5% &mdash; <em>En ejecución...</em></li>
+				</ol>
+
+				<details>
+					<summary>Ver Logs de Ejecución en Crudo (<code>&lt;pre&gt;&lt;samp&gt;</code>)</summary>
+					<!-- #aquí se conecta con JavaScript: streaming de logs en tiempo real desde Kubernetes Pod / Celery Worker -->
+					<pre><samp>[2026-12-01 02:00:01,104] INFO - Starting DAG run_id=scheduled__2026-12-01T02:00:00
+[2026-12-01 02:04:13,442] INFO - Extracted 4,820,190 rows (1.42 GB Parquet snappy)
+[2026-12-01 02:11:18,910] INFO - Deduplication removed 18,432 duplicate customer_id records
+[2026-12-01 02:14:59,003] WARN - Column 'codigo_postal' null_rate=0.0041 (threshold=0.0050) -> PASS
+[2026-12-01 02:15:01,215] INFO - Running Great Expectations suite: gold_customer_features_v4...</samp></pre>
+				</details>
+			</article>
+		</section>
+	</main>
+
+	<footer>
+		<hr>
+		<p><small><a href="index.html">Portal Maestro</a> | Consola de Ingesta ETL/ELT e IoT (HTML5 Puro)</small></p>
+	</footer>
+</body>
+</html>

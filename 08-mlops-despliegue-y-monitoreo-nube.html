@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Esto es un título y aquí se pone: Consola MLOps, Cómputo Paralelo, Nube y Monitoreo en Producción</title>
+	<!-- #aquí se conecta con CSS: paneles estilo Grafana / Prometheus / Ray Dashboard con métricas en cuadrícula -->
+	<!-- #aquí se conecta con JavaScript: PromQL polling cada 5s y control interactivo del <dialog> modal para rollback -->
+</head>
+<body>
+	<header>
+		<nav aria-label="Navegación global">
+			<a href="index.html">&larr; Portal Maestro</a> |
+			<a href="07-feature-store-y-model-registry.html">&larr; Feature Store</a> |
+			<a href="09-optimizacion-investigacion-operaciones.html">Siguiente: Optimización e Inv. de Operaciones &rarr;</a>
+		</nav>
+		<h1>Consola MLOps: Cómputo Paralelo, Nube y Observabilidad en Producción</h1>
+		<p>
+			Supervisión de microservicios de inferencia en Kubernetes, clústeres distribuidos (Ray / Spark / MPI), uso de GPUs/TPUs en la nube y despliegue Canary / A/B.
+		</p>
+	</header>
+
+	<main>
+		<section aria-labelledby="cluster-recursos">
+			<h2 id="cluster-recursos">1. Telemetría de Clúster Paralelo y Nube (Kubernetes + Ray)</h2>
+			<!-- #aquí se conecta con Prometheus / DCGM Exporter (NVIDIA GPU metrics) y Kubernetes Metrics Server -->
+			<table border="1">
+				<caption>Estado de Nodos de Cómputo Paralelo e Inferencia</caption>
+				<thead>
+					<tr>
+						<th scope="col">Pool de Nodos</th>
+						<th scope="col">Aceleradores / Cores</th>
+						<th scope="col">Uso de CPU / GPU</th>
+						<th scope="col">Memoria / VRAM</th>
+						<th scope="col">Latencia p99</th>
+						<th scope="col">Costo/Hora (USD)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row"><code>inference-cpu-autoscale</code> (12 pods)</th>
+						<td>96 vCPU (ARM Graviton)</td>
+						<td><meter value="0.58" min="0" max="1" low="0.4" high="0.85" optimum="0.5">58%</meter> 58%</td>
+						<td><meter value="0.62" min="0" max="1">62%</meter> 119 / 192 GB</td>
+						<td><data value="18.4">18.4 ms</data></td>
+						<td><data value="3.84">$3.84/h</data></td>
+					</tr>
+					<tr>
+						<th scope="row"><code>llm-serving-gpu-pool</code> (4 nodos)</th>
+						<td>16x NVIDIA L40S (48GB)</td>
+						<td><meter value="0.89" min="0" max="1" low="0.5" high="0.85" optimum="0.6">89%</meter> <strong>89% (Auto-escalando)</strong></td>
+						<td><meter value="0.78" min="0" max="1">78%</meter> 600 / 768 GB VRAM</td>
+						<td><data value="210.0">210.0 ms</data> (TTFT)</td>
+						<td><data value="24.60">$24.60/h</data></td>
+					</tr>
+					<tr>
+						<th scope="row"><code>ray-spark-batch-spot</code> (20 nodos)</th>
+						<td>640 vCPU Spot Instances</td>
+						<td><meter value="0.72" min="0" max="1">72%</meter> 72%</td>
+						<td><meter value="0.65" min="0" max="1">65%</meter> 1.66 / 2.56 TB</td>
+						<td>Batch</td>
+						<td><data value="9.10">$9.10/h</data></td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<hr>
+
+		<section aria-labelledby="canary-ab">
+			<h2 id="canary-ab">2. Control de Tráfico Canary &amp; Pruebas A/B en Vivo</h2>
+			<!-- #aquí se conecta con Istio / Envoy Service Mesh / Seldon Core para enrutar porcentajes de tráfico sin caída de servicio -->
+			<form action="/mlops/traffic-split" method="post">
+				<fieldset>
+					<legend>Balanceo de Tráfico entre Champion y Challenger</legend>
+					<p>
+						<label for="champion-pct">Porcentaje a <code>v3.4.1 (@champion)</code>:</label>
+						<input type="range" id="champion-pct" name="champion_pct" min="0" max="100" value="90">
+						<output for="champion-pct">90%</output>
+					</p>
+					<p>
+						<label for="challenger-pct">Porcentaje a <code>v3.5.0-rc2 (@challenger)</code>:</label>
+						<input type="range" id="challenger-pct" name="challenger_pct" min="0" max="100" value="10">
+						<output for="challenger-pct">10%</output>
+					</p>
+					<button type="submit">Aplicar Enrutamiento en Service Mesh</button>
+				</fieldset>
+			</form>
+		</section>
+
+		<hr>
+
+		<section aria-labelledby="incidentes-rollback">
+			<h2 id="incidentes-rollback">3. Gestión de Incidentes y Rollback de Emergencia</h2>
+			<!-- El elemento <dialog open> muestra una alerta nativa HTML5 sin requerir JS para existir en el DOM -->
+			<dialog open aria-labelledby="alerta-sla">
+				<h3 id="alerta-sla">Alerta Activa: Degradación de Concept Drift en Endpoint <code>/predict/fraude</code></h3>
+				<p>
+					La tasa de falsos positivos aumentó de 1.2% a 3.9% en los últimos 30 minutos.
+					Causa probable: cambio de patrón en transacciones móviles tras campaña promocional.
+				</p>
+				<!-- #aquí se conecta con Argo Rollouts / Kubernetes API: kubectl rollout undo deployment/fraude-api -->
+				<form action="/mlops/rollback" method="post">
+					<button type="submit">Ejecutar Rollback Inmediato a v3.4.0</button>
+				</form>
+			</dialog>
+		</section>
+	</main>
+
+	<footer>
+		<hr>
+		<p><small><a href="index.html">Portal Maestro</a> | Consola MLOps y Nube (HTML5 Puro)</small></p>
+	</footer>
+</body>
+</html>

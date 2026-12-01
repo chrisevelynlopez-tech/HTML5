@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Esto es un título y aquí se pone: Feature Store, Registro de Modelos (Model Registry) y Detección de Drift</title>
+	<!-- #aquí se conecta con CSS: tarjetas comparativas de versiones (Staging vs Production) y semáforos de Data Drift / Concept Drift -->
+	<!-- #aquí se conecta con JavaScript: consulta a API REST de Feast / MLflow Model Registry para promover o archivar versiones -->
+</head>
+<body>
+	<header>
+		<nav aria-label="Navegación global">
+			<a href="index.html">&larr; Portal Maestro</a> |
+			<a href="06-laboratorio-ml-dl-nlp.html">&larr; Laboratorio ML/DL/NLP</a> |
+			<a href="08-mlops-despliegue-y-monitoreo-nube.html">Siguiente: Consola MLOps y Nube &rarr;</a>
+		</nav>
+		<h1>Feature Store y Registro Centralizado de Modelos</h1>
+		<p>
+			Fuente única de verdad para variables reutilizables (<dfn>Feature Store</dfn> Offline en Parquet/Iceberg + Online en Redis de baja latencia)
+			y control de versiones, trazabilidad y salud estadística (<dfn>Data Drift</dfn>) de modelos listos para producción.
+		</p>
+	</header>
+
+	<main>
+		<section aria-labelledby="feature-store">
+			<h2 id="feature-store">1. Catálogo de Feature Views (Consistencia Training-Serving)</h2>
+			<p>Evita el <dfn>Training-Serving Skew</dfn> garantizando la misma definición matemática tanto en entrenamiento histórico como en inferencia en vivo.</p>
+			<!-- #aquí se conecta con Python (Feast / Tecton): feast apply && feast materialize-incremental -->
+			<!-- #aquí se conecta con Redis (Online Store) y BigQuery/Snowflake (Offline Store) -->
+			<table border="1">
+				<caption>Features Registrados y Estado de Deriva Estadística (Data Drift)</caption>
+				<thead>
+					<tr>
+						<th scope="col">Feature Name</th>
+						<th scope="col">Entidad Clave</th>
+						<th scope="col">Tipo</th>
+						<th scope="col">Ventana Temporal</th>
+						<th scope="col">Latencia Online</th>
+						<th scope="col">PSI (Population Stability Index)</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row"><code>tx_count_last_24h</code></th>
+						<td><code>cliente_id</code></td>
+						<td><code>INT64</code></td>
+						<td>24 horas (Streaming)</td>
+						<td><data value="2.1">2.1 ms</data></td>
+						<td><meter value="0.04" min="0" max="0.5" low="0.1" high="0.25" optimum="0.02">0.04</meter> 0.04 (Estable)</td>
+					</tr>
+					<tr>
+						<th scope="row"><code>ratio_gasto_vs_media_90d</code></th>
+						<td><code>cliente_id</code></td>
+						<td><code>FLOAT32</code></td>
+						<td>90 días (Batch diario)</td>
+						<td><data value="1.8">1.8 ms</data></td>
+						<td><meter value="0.14" min="0" max="0.5" low="0.1" high="0.25" optimum="0.02">0.14</meter> 0.14 (Cambio leve)</td>
+					</tr>
+					<tr>
+						<th scope="row"><code>tasa_interes_referencia</code></th>
+						<td><code>pais_codigo</code></td>
+						<td><code>FLOAT32</code></td>
+						<td>Mensual</td>
+						<td><data value="0.9">0.9 ms</data></td>
+						<td><meter value="0.31" min="0" max="0.5" low="0.1" high="0.25" optimum="0.02">0.31</meter> <strong>0.31 (Drift Severo - Reentrenar)</strong></td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<hr>
+
+		<section aria-labelledby="model-registry">
+			<h2 id="model-registry">2. Registro de Modelos y Model Cards (Auditoría y Gobierno)</h2>
+			<article>
+				<h3>Modelo: <code>score_riesgo_crediticio_mx</code></h3>
+				<dl>
+					<dt>Versión en Producción (<code>@champion</code>)</dt>
+					<dd><code>v3.4.1</code> &mdash; Git SHA: <code>a8c4f19</code> &mdash; Entrenado el <time datetime="2026-10-15">15 de octubre de 2026</time></dd>
+					<dt>Versión Candidata (<code>@challenger</code> en Staging)</dt>
+					<dd><code>v3.5.0-rc2</code> &mdash; Mejora +1.8% KS-statistic y reduce sesgo demográfico entre grupos etarios.</dd>
+					<dt>Artefactos Empaquetados</dt>
+					<dd><code>model.onnx</code> (18.4 MB), <code>requirements.lock</code>, <code>shap_explainer.pkl</code></dd>
+					<dt>Evaluación de Equidad (Fairness / Sesgo)</dt>
+					<dd>Paridad Demográfica: <data value="0.96">0.96</data> (cumple regla de los cuatro quintos &ge; 0.80).</dd>
+				</dl>
+
+				<!-- #aquí se conecta con Backend CI/CD (GitHub Actions / MLflow API) para aprobar la transición de Staging a Production -->
+				<form action="/registry/promote" method="post">
+					<fieldset>
+						<legend>Promoción de Versión a Producción</legend>
+						<input type="hidden" name="model_name" value="score_riesgo_crediticio_mx">
+						<label for="target-version">Versión a promover:</label>
+						<select id="target-version" name="version">
+							<option value="3.5.0-rc2">v3.5.0-rc2 (Staging)</option>
+						</select>
+						<label for="approver-note">Firma de aprobación:</label>
+						<input type="text" id="approver-note" name="approval_note" placeholder="Aprobado tras validar PSI y Fairness" required>
+						<button type="submit">Promover a @champion</button>
+					</fieldset>
+				</form>
+			</article>
+		</section>
+	</main>
+
+	<footer>
+		<hr>
+		<p><small><a href="index.html">Portal Maestro</a> | Feature Store y Model Registry (HTML5 Puro)</small></p>
+	</footer>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Esto es un título y aquí se pone: Portal de APIs de Inferencia (OpenAPI), Ingeniería de Requerimientos y Gestión de Proyectos</title>
+	<!-- #aquí se conecta con CSS: diseño estilo Swagger UI / Redoc (POST verde, GET azul) y tablero de requerimientos/riesgos -->
+	<!-- #aquí se conecta con JavaScript: cliente fetch() para ejecutar pruebas "Try it out" contra /api/v1/predict y medir latencia real -->
+</head>
+<body>
+	<header>
+		<nav aria-label="Navegación global">
+			<a href="index.html">&larr; Portal Maestro</a> |
+			<a href="11-etiquetado-datos-y-human-in-the-loop.html">&larr; Etiquetado &amp; RLHF</a> |
+			<a href="01-diccionario-anatomia-html5.html">Volver a Enciclopedia HTML5</a>
+		</nav>
+		<h1>Portal de Ingeniería de Aplicaciones para Ciencia de Datos: APIs, Requerimientos y Gestión</h1>
+		<p>
+			Un Senior Data Scientist no entrega scripts sueltos: diseña contratos de software (<abbr title="Application Programming Interface">API</abbr>),
+			levanta requerimientos de negocio, gestiona proyectos tecnológicos y evalúa la responsabilidad social y ética.
+		</p>
+	</header>
+
+	<main>
+		<!-- 1. Contrato OpenAPI / Swagger -->
+		<section aria-labelledby="openapi-docs">
+			<h2 id="openapi-docs">1. Documentación Interactiva de API de Inferencia (FastAPI / Triton)</h2>
+			<article>
+				<h3><code>POST /api/v1/predict/churn</code> &mdash; Predicción de Fuga en Tiempo Real</h3>
+				<p><strong>SLA Comprometido:</strong> Latencia p99 &lt; <data value="30">30 ms</data> | Disponibilidad 99.95% | Autenticación: Bearer JWT.</p>
+
+				<details open>
+					<summary>Esquema de Petición y Respuesta (JSON Schema)</summary>
+					<!-- #aquí se conecta con Backend Python (FastAPI + Pydantic v2 + ONNX Runtime) -->
+					<pre><code>// Request Payload (application/json)
+{
+  "cliente_id": "cli_994821",
+  "antiguedad_meses": 14,
+  "tickets_soporte_30d": 3,
+  "variacion_consumo_pct": -0.38
+}
+
+// Response 200 OK
+{
+  "modelo_version": "v3.4.1",
+  "probabilidad_churn": 0.814,
+  "decision_umbral": true,
+  "top_factores_shap": [
+    {"feature": "variacion_consumo_pct", "contribucion": "+0.34"},
+    {"feature": "tickets_soporte_30d", "contribucion": "+0.21"}
+  ]
+}</code></pre>
+				</details>
+
+				<h4>Probar Endpoint Manualmente (Vía Formulario HTML5)</h4>
+				<form action="/api/v1/predict/churn" method="post">
+					<fieldset>
+						<legend>Simulador de Inferencia</legend>
+						<p>
+							<label for="payload-json">Payload JSON:</label><br>
+							<textarea id="payload-json" name="payload" rows="6" cols="65">{
+  "cliente_id": "cli_994821",
+  "antiguedad_meses": 14,
+  "tickets_soporte_30d": 3,
+  "variacion_consumo_pct": -0.38
+}</textarea>
+						</p>
+						<button type="submit">Enviar Petición POST</button>
+					</fieldset>
+				</form>
+			</article>
+		</section>
+
+		<hr>
+
+		<!-- 2. Ingeniería de Requerimientos y Estrategia de Negocio -->
+		<section aria-labelledby="requerimientos-proyecto">
+			<h2 id="requerimientos-proyecto">2. Ingeniería de Requerimientos, Gestión de Proyectos y Responsabilidad Ética</h2>
+			<!-- #aquí se conecta con Jira / Linear / Notion API para sincronizar historias técnicas y criterios de aceptación -->
+			<table border="1">
+				<caption>Matriz de Requerimientos de Producto de Datos (CRISP-DM / MLOps)</caption>
+				<thead>
+					<tr>
+						<th scope="col">ID</th>
+						<th scope="col">Requerimiento Funcional / No Funcional</th>
+						<th scope="col">Criterio de Aceptación Cuantitativo</th>
+						<th scope="col">Responsable</th>
+						<th scope="col">Estado</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row">REQ-01</th>
+						<td>Métrica de negocio vinculada al modelo (Estrategia)</td>
+						<td>Reducir tasa de cancelación mensual en &ge; 1.5 puntos porcentuales en grupo tratado.</td>
+						<td>Lead Data Scientist &amp; VP Comercial</td>
+						<td><mark>Validado en A/B Test</mark></td>
+					</tr>
+					<tr>
+						<th scope="row">REQ-02</th>
+						<td>Seguridad TI y Privacidad por Diseño</td>
+						<td>0 campos PII sin cifrar en logs de inferencia; auditoría OWASP API Top 10 aprobada.</td>
+						<td>SecOps &amp; Data Engineer</td>
+						<td>Aprobado</td>
+					</tr>
+					<tr>
+						<th scope="row">REQ-03</th>
+						<td>Sustentabilidad y Huella de Cómputo</td>
+						<td>Cuantización INT8 del modelo para reducir consumo energético de inferencia en 45%.</td>
+						<td>MLOps Engineer</td>
+						<td>En progreso (<progress value="80" max="100">80%</progress>)</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+	</main>
+
+	<footer>
+		<hr>
+		<p><small><a href="index.html">Portal Maestro</a> | Portal de APIs, Requerimientos y Gestión (HTML5 Puro)</small></p>
+	</footer>
+</body>
+</html>

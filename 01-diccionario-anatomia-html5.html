@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Tratado completo desde el Protoindoeuropeo y el Latín hasta HTML5: anatomía granular (espacios, tabulaciones, tokens, DOM) y diccionario enciclopédico aplicado a Ciencia de Datos.">
+	<title>Esto es un título y aquí se pone: Enciclopedia Histórica y Diccionario Granular de HTML5 (Del Indoeuropeo a la Ciencia de Datos)</title>
+	<!-- #aquí se conecta con CSS: <link rel="stylesheet" href="encyclopedia.css"> para dar tipografía editorial, tablas legibles y resaltado de sintaxis -->
+	<!-- #aquí se conecta con JavaScript: <script src="toc-interactive.js"></script> para generar filtros dinámicos del diccionario de etiquetas -->
+</head>
+<body>
+	<header>
+		<nav aria-label="Ruta de navegación">
+			<a href="index.html">&larr; Volver al Portal Maestro de Ciencia de Datos</a>
+		</nav>
+		<h1>Enciclopedia Histórica, Matemática y Granular de HTML5</h1>
+		<p>
+			<strong>Tesis de este documento (La Analogía de la Cuchara y la Sopa):</strong>
+			No basta con saber que una cuchara es de acero inoxidable, su densidad y su ecuación de dilatación térmica
+			(<math><mi>&#x0394;L</mi><mo>=</mo><mi>&#x03B1;</mi><msub><mi>L</mi><mn>0</mn></msub><mi>&#x0394;T</mi></math>).
+			Si nadie te explica que antes se quemaban las manos intentando tomar sopa sin utensilios, ni te dicen que <em>sirve para comer sopa</em>, la herramienta carece de sentido.
+			Aquí unimos: <strong>(1) la necesidad histórica ("la sopa")</strong>, <strong>(2) la física/matemática/gramática de cada pieza de HTML5 ("el metal de la cuchara")</strong> y <strong>(3) para qué la usa un Ingeniero en Ciencia de Datos ("comer la sopa")</strong>.
+		</p>
+	</header>
+
+	<nav aria-label="Índice de la Enciclopedia">
+		<h2>Tabla de Contenidos</h2>
+		<ol>
+			<li><a href="#parte-1-historia">Parte I: El Porqué Histórico — Del Protoindoeuropeo y el Latín hasta HTML5</a></li>
+			<li><a href="#parte-2-atomos">Parte II: Nivel Atómico y Granular — Bytes, UTF-8, Espacios, Tabulaciones y Tokens</a></li>
+			<li><a href="#parte-3-sintaxis">Parte III: Anatomía Sintáctica de un Elemento HTML5 y el Árbol DOM</a></li>
+			<li><a href="#parte-4-diccionario">Parte IV: Diccionario Enciclopédico Completo de Etiquetas HTML5 para Ciencia de Datos</a></li>
+		</ol>
+	</nav>
+
+	<main>
+		<!-- ===================================================================== -->
+		<!-- PARTE I: EL PORQUÉ HISTÓRICO                                          -->
+		<!-- ===================================================================== -->
+		<section id="parte-1-historia">
+			<h2>Parte I: El Porqué Histórico — Del Protoindoeuropeo y el Latín hasta HTML5</h2>
+
+			<article id="era-pie">
+				<h3>1. Era Protoindoeuropea (c. 4500 &ndash; 2500 a.C.): El Origen de "Tejer" y "Señalar" Datos</h3>
+				<p>
+					Antes de que existieran las computadoras, los humanos enfrentaban un problema físico fundamental:
+					<strong>la volatilidad de la memoria y de la voz</strong>. Un dato hablado desaparece en el aire en milisegundos.
+					Para conservar conocimiento (cuánto grano había en un silo, qué tratado se firmó, qué estrella salía en invierno),
+					la mente humana tuvo que externalizar la memoria mediante signos ordenados.
+				</p>
+				<p>
+					Incluso el vocabulario técnico de HTML5 y de la Web desciende directamente de raíces reconstruidas del <strong>Protoindoeuropeo (PIE)</strong>:
+				</p>
+				<dl>
+					<dt>Raíz PIE <code>*teks-</code> ("tejer, entrelazar, fabricar")</dt>
+					<dd>Evolucionó al latín <em>texere</em> ("tejer") &rarr; <em>textus</em> ("tejido de palabras") &rarr; español <em>texto</em> &rarr; inglés <em>HyperText</em> (la "H" y "T" de <strong>HTML</strong>). Un documento HTML es literalmente un tejido donde unos hilos (enlaces) se entrelazan con otros.</dd>
+					<dt>Raíz PIE <code>*deik-</code> ("señalar, mostrar, indicar")</dt>
+					<dd>Evolucionó al latín <em>indicare</em> e <em>index</em> ("dedo indicador, lista que apunta") &rarr; español <em>índice</em> (como <code>index.html</code>) y al concepto mismo de <em>etiqueta</em> o <em>marcador</em> que señala qué función cumple un fragmento.</dd>
+					<dt>Raíz PIE <code>*skreybh-</code> ("cortar, rasguñar, hacer una incisión")</dt>
+					<dd>Evolucionó al latín <em>scribere</em> ("escribir") &rarr; <em>manuscrito</em>, <em>script</em>, <em>descripción</em>.</dd>
+					<dt>Raíz PIE <code>*dnghwa-</code> ("lengua")</dt>
+					<dd>Evolucionó al latín arcaico <em>dingua</em> &rarr; latín clásico <em>lingua</em> &rarr; <em>lenguaje</em> (la "L" de HTML: <em>Markup Language</em>).</dd>
+				</dl>
+			</article>
+
+			<article id="era-latin">
+				<h3>2. La Era del Latín y el Códice (siglo I a.C. &ndash; siglo XV d.C.): El Invento de la Semántica Documental</h3>
+				<p>
+					Durante la República y el Imperio Romano, el latín se convirtió en el primer gran <strong>protocolo estándar de comunicación transcontinental</strong>.
+					Sin embargo, los primeros textos latinos en papiro y pergamino sufrían el equivalente antiguo de "comer sopa sin cuchara":
+				</p>
+				<ul>
+					<li><strong>El problema del rollo (<em>volumen</em>) y la <em>scriptio continua</em>:</strong> En la Roma clásica se escribía SIN ESPACIOS entre palabras y sin puntuación (<code>SENATVS·POPVLVSQVE·ROMANVS</code> o todo pegado: <code>INPRINCIPIOERATVERBVM</code>). Además, para ir del capítulo 1 al capítulo 8 tenías que desenrollar varios metros de papiro (acceso secuencial <math><mi>O</mi><mo>(</mo><mi>n</mi><mo>)</mo></math>).</li>
+					<li><strong>La solución romana y medieval &mdash; El <em>Codex</em> y la separación de palabras:</strong> Entre los siglos I y IV d.C. nació el <em>codex</em> (libro con páginas numeradas, equivalente al acceso aleatorio <math><mi>O</mi><mo>(</mo><mn>1</mn><mo>)</mo></math>). En los siglos VII-VIII, escribas irlandeses y carolingios introdujeron sistemáticamente <strong>los espacios entre palabras</strong>, las mayúsculas iniciales, los párrafos y las <em>rúbricas</em> (títulos en tinta roja, del latín <em>ruber</em>, "rojo").</li>
+					<li><strong>Anotaciones y referencias cruzadas (precursores del hipervínculo):</strong> Los manuscritos escolásticos en latín desarrollaron encabezados (<code>&lt;h1&gt;</code>), notas al margen (<code>&lt;aside&gt;</code>), citas de autoridad (<code>&lt;blockquote&gt;</code>, <code>&lt;cite&gt;</code>), tablas de concordancias (<code>&lt;table&gt;</code>) y glosas (<code>&lt;abbr&gt;</code>, <code>&lt;dfn&gt;</code>). <strong>¡Eso ya era lenguaje de marcado visual!</strong></li>
+				</ul>
+			</article>
+
+			<article id="era-imprenta-sgml">
+				<h3>3. De Gutenberg (1450) a Memex (1945), Xanadu (1965) y SGML (1986)</h3>
+				<p>
+					La imprenta mecanizó el <em>codex</em> latino, pero el volumen de documentos científicos explotó en el siglo XX.
+				</p>
+				<ol>
+					<li><strong>1945 &mdash; Vannevar Bush y el <em>Memex</em>:</strong> En su ensayo <em>As We May Think</em>, describió el problema: los científicos se ahogaban en millones de artículos en papel imposibles de indexar jerárquicamente. Propuso "senderos asociativos" entre documentos.</li>
+					<li><strong>1965 &mdash; Ted Nelson acuña "Hypertext":</strong> Definió el texto no lineal que se bifurca y permite al lector elegir caminos mediante enlaces bidireccionales.</li>
+					<li><strong>1969 &ndash; 1986 &mdash; IBM GML y el estándar ISO SGML:</strong> Antes de SGML, si escribías un informe en un procesador de textos de IBM, una máquina DEC no podía leer sus códigos de negrita o título porque mezclaban <em>cómo se ve</em> con <em>qué es</em>. Charles Goldfarb creó <strong>GML (Generalized Markup Language)</strong> y luego <strong>SGML</strong> para separar la estructura lógica (ej. <code>&lt;title&gt;</code>, <code>&lt;p&gt;</code>) del formato visual.</li>
+				</ol>
+			</article>
+
+			<article id="era-cern-html5">
+				<h3>4. CERN (1989) hasta Hoy (HTML5 Living Standard): Por qué nació HTML y por qué evolucionó a HTML5</h3>
+				<p>
+					En 1989, en el <strong>CERN</strong> (Ginebra), miles de físicos e ingenieros de datos trabajaban con computadoras incompatibles (VAX, NeXT, Unix, Mac, DOS). Cada vez que llegaba un investigador nuevo, perdía semanas preguntando dónde estaban los datos experimentales y en qué formato leerlos. <strong>Esa era la "sopa caliente" de 1989.</strong>
+				</p>
+				<p>
+					<strong>Tim Berners-Lee</strong> diseñó la "cuchara" uniendo tres piezas simples:
+				</p>
+				<ul>
+					<li><strong>URL:</strong> Dónde está el recurso (coordenada única global).</li>
+					<li><strong>HTTP:</strong> Cómo se pide y se transporta el recurso.</li>
+					<li><strong>HTML (1991):</strong> Un subconjunto minimalista de SGML con unas 18 etiquetas iniciales (<code>&lt;title&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;li&gt;</code>...) para que cualquier máquina pudiera renderizar conocimiento enlazado.</li>
+				</ul>
+				<p>
+					Luego ocurrió la guerra de navegadores (1995-2001), el intento fallido de <strong>XHTML 2.0</strong> (que rompía toda la página si olvidabas cerrar una etiqueta, algo impracticable en la web real), hasta que en 2004 ingenieros de Opera, Mozilla y Apple fundaron el <strong>WHATWG</strong> para crear <strong>HTML5</strong> (estandarizado en 2014 y hoy mantenido como <em>Living Standard</em>).
+				</p>
+				<p>
+					<strong>¿Qué problema resolvió HTML5 frente a HTML4?</strong>
+				</p>
+				<ul>
+					<li>Eliminó la dependencia de plugins propietarios (Flash, Java Applets) para gráficos (<code>&lt;canvas&gt;</code>, <code>&lt;svg&gt;</code>), audio/video y cálculos.</li>
+					<li>Creó un <strong>algoritmo de parseo determinista</strong>: dos navegadores distintos construyen exactamente el mismo árbol DOM ante cualquier HTML (incluso mal formado).</li>
+					<li>Introdujo <strong>semántica estructural real</strong> (<code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;time&gt;</code>, <code>&lt;data&gt;</code>) para que no solo los humanos, sino las máquinas (motores de búsqueda, scrapers, modelos de IA/NLP y lectores de pantalla) entiendan el significado de los datos.</li>
+				</ul>
+			</article>
+		</section>
+
+		<hr>
+
+		<!-- ===================================================================== -->
+		<!-- PARTE II: NIVEL ATÓMICO Y GRANULAR (BYTES, ESPACIOS, TABULACIONES)   -->
+		<!-- ===================================================================== -->
+		<section id="parte-2-atomos">
+			<h2>Parte II: Nivel Atómico y Granular &mdash; Bytes, UTF-8, Espacios, Tabulaciones y Tokens</h2>
+			<p>
+				Un archivo <code>.html</code> no es "magia gráfica"; es una <strong>secuencia lineal de bytes</strong> almacenada en disco o enviada por TCP/IP que un autómata finito (el <em>Tokenizador HTML5</em>) transforma en un grafo en árbol (el <em>DOM</em>).
+			</p>
+
+			<article id="capa-bytes">
+				<h3>1. Capa Física: Bytes y Codificación UTF-8</h3>
+				<p>
+					Todo comienza con <code>&lt;meta charset="UTF-8"&gt;</code>. UTF-8 es una función inyectiva de longitud variable que mapea cualquier punto de código Unicode (<math><mn>0</mn><mo>&#x2264;</mo><mi>c</mi><mo>&#x2264;</mo><mn>1,114,111</mn></math>) a 1, 2, 3 o 4 bytes:
+				</p>
+				<ul>
+					<li><strong>1 byte (ASCII):</strong> <code>0xxxxxxx</code> (ej. <code>&lt;</code> = <code>0x3C</code>, <code>&gt;</code> = <code>0x3E</code>, espacio = <code>0x20</code>, tab = <code>0x09</code>). Toda la sintaxis reservada de HTML5 vive en ASCII de 1 byte para máxima velocidad de escaneo.</li>
+					<li><strong>2 a 4 bytes:</strong> Caracteres acentuados (<code>á</code> = <code>0xC3 0xA1</code>), fórmulas matemáticas, alfabetos no latinos y emojis usados en datasets de NLP.</li>
+				</ul>
+				<p>
+					<strong>Uso en Ciencia de Datos:</strong> Si un scraper o un pipeline ETL lee un HTML en Latin-1 (ISO-8859-1) cuando viene en UTF-8, produce <em>mojibake</em> (ej. <code>Ã¡</code> en vez de <code>á</code>), corrompiendo tokenizadores de NLP o llaves primarias de nombres de clientes.
+				</p>
+			</article>
+
+			<article id="capa-whitespace">
+				<h3>2. Anatomía Exacta de los Espacios, Tabulaciones y Saltos de Línea (ASCII Whitespace)</h3>
+				<p>
+					La especificación WHATWG define exactamente <strong>5 caracteres de espacio en blanco (ASCII Whitespace)</strong>. No son "nada": son bytes reales con reglas matemáticas estrictas.
+				</p>
+				<table border="1">
+					<caption>Los 5 Caracteres de Espacio en Blanco en HTML5 y su Comportamiento Matemático/DOM</caption>
+					<thead>
+						<tr>
+							<th scope="col">Carácter</th>
+							<th scope="col">Código Hex / Decimal</th>
+							<th scope="col">Escape</th>
+							<th scope="col">Qué hace el Parser / Motor de Renderizado</th>
+							<th scope="col">Impacto en Ciencia de Datos</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row">Espacio (SPACE)</th>
+							<td><code>U+0020</code> (32)</td>
+							<td><code>' '</code></td>
+							<td>Separa palabras y separa atributos dentro de una etiqueta.</td>
+							<td>En web scraping, múltiples espacios seguidos colapsan visualmente a 1, pero <strong>permanecen intactos en el DOM</strong> hasta limpiarse.</td>
+						</tr>
+						<tr>
+							<th scope="row">Tabulación Horizontal (TAB)</th>
+							<td><code>U+0009</code> (9)</td>
+							<td><code>\t</code></td>
+							<td>En sintaxis de etiquetas actúa igual que un espacio. En flujo de texto normal, colapsa a un espacio simple. En <code>&lt;pre&gt;</code> avanza a la siguiente parada de tabulación (típicamente 8 caracteres).</td>
+							<td>Se usa para indentar el árbol HTML (jerarquía padre-hijo) con 1 byte por nivel frente a 2 o 4 bytes de espacios. En <code>&lt;textarea&gt;</code> preserva datos tabulares (TSV) pegados por el usuario.</td>
+						</tr>
+						<tr>
+							<th scope="row">Salto de Línea (LF)</th>
+							<td><code>U+000A</code> (10)</td>
+							<td><code>\n</code></td>
+							<td>Estándar Unix/Web. En flujo normal colapsa como espacio (un Enter entre dos palabras genera un espacio visual).</td>
+							<td>Al extraer texto de artículos HTML para NLP, los <code>\n</code> de formato del código fuente generan ruido si no se normalizan con regex (<code>re.sub(r'\s+', ' ', text)</code>).</td>
+						</tr>
+						<tr>
+							<th scope="row">Retorno de Carro (CR)</th>
+							<td><code>U+000D</code> (13)</td>
+							<td><code>\r</code></td>
+							<td>Antes de tokenizar, el algoritmo de preprocesamiento de HTML5 normaliza todo <code>\r\n</code> (Windows) o <code>\r</code> suelto a un único <code>\n</code> (<code>U+000A</code>).</td>
+							<td>Garantiza portabilidad entre servidores Linux y clientes Windows al enviar formularios o analizar logs.</td>
+						</tr>
+						<tr>
+							<th scope="row">Salto de Página (FF)</th>
+							<td><code>U+000C</code> (12)</td>
+							<td><code>\f</code></td>
+							<td>Tratado como ASCII whitespace general en separación de atributos y colapso de texto.</td>
+							<td>Raro hoy en día; puede aparecer en documentos convertidos desde PDFs antiguos o mainframes.</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<h4>Reglas Exactas: ¿Cuándo el Espacio y la Tabulación SÍ Cambian el Resultado y Cuándo Colapsan?</h4>
+				<ol>
+					<li>
+						<strong>Regla de Separación Léxica (Obligatoria):</strong>
+						Entre el nombre de la etiqueta y el primer atributo, y entre un atributo y el siguiente, DEBE haber al menos un carácter de whitespace (espacio, tabulación o salto de línea).
+						<br>Correcto: <code>&lt;input&#9;type="number"&#32;min="0"&gt;</code> (tab y espacio son equivalentes aquí).
+						<br>Incorrecto: <code>&lt;inputtype="number"&gt;</code> (el parser lee una etiqueta desconocida llamada <code>inputtype</code>).
+					</li>
+					<li>
+						<strong>Regla de Prohibición en la Apertura:</strong>
+						NO puede haber espacio ni tabulación entre <code>&lt;</code> y el nombre de la etiqueta: <code>&lt; p&gt;</code> NO es una etiqueta de párrafo; el parser lo trata como texto literal <code>"&lt; p&gt;"</code>.
+					</li>
+					<li>
+						<strong>Regla Matemática del Colapso de Espacios (Whitespace Collapsing):</strong>
+						Sea <math><mi>S</mi></math> una secuencia contigua de <math><mi>k</mi><mo>&#x2265;</mo><mn>1</mn></math> caracteres donde cada <math><msub><mi>c</mi><mi>i</mi></msub><mo>&#x2208;</mo><mo>{</mo><mtext>SPACE</mtext><mo>,</mo><mtext>TAB</mtext><mo>,</mo><mtext>LF</mtext><mo>}</mo></math>.
+						En modo de renderizado normal, el algoritmo proyecta toda la secuencia a un solo espacio visual (<math><mi>f</mi><mo>(</mo><mi>S</mi><mo>)</mo><mo>=</mo><mtext>U+0020</mtext></math>), y elimina los espacios al inicio y al final de elementos de bloque (como <code>&lt;p&gt;</code> o <code>&lt;h1&gt;</code>).
+						<br><em>Excepción crucial:</em> Dentro de <code>&lt;pre&gt;</code> y <code>&lt;textarea&gt;</code>, la función es la identidad: <math><mi>f</mi><mo>(</mo><mi>S</mi><mo>)</mo><mo>=</mo><mi>S</mi></math>. Cada espacio y cada tabulación se preservan 1 a 1.
+					</li>
+					<li>
+						<strong>El Espacio Duro o No Divisible (<code>&amp;nbsp;</code> / <code>U+00A0</code>):</strong>
+						No pertenece al conjunto de los 5 ASCII whitespace. Por eso NO colapsa y evita saltos de línea automáticos en medio de cifras o unidades (ej. <code>95&amp;nbsp;%</code> o <code>10&amp;nbsp;000&amp;nbsp;filas</code>).
+					</li>
+					<li>
+						<strong>El Costo de la Indentación (Espacios vs Tabulaciones):</strong>
+						Un documento HTML con 500 líneas y profundidad media de 6 niveles consume:
+						con 4 espacios por nivel <math><mn>500</mn><mo>&#x00D7;</mo><mn>6</mn><mo>&#x00D7;</mo><mn>4</mn><mo>=</mo><mn>12,000</mn><mtext> bytes</mtext></math>;
+						con 1 tabulación por nivel <math><mn>500</mn><mo>&#x00D7;</mo><mn>6</mn><mo>&#x00D7;</mo><mn>1</mn><mo>=</mo><mn>3,000</mn><mtext> bytes</mtext></math>.
+						En producción, los minificadores eliminan estos nodos de whitespace (reduciendo el tamaño del DOM y el tráfico de red), aunque durante el desarrollo la indentación es vital para que el ingeniero lea la jerarquía del árbol.
+					</li>
+				</ol>
+			</article>
+
+			<article id="capa-doctype">
+				<h3>3. El Interruptor Maestro: <code>&lt;!DOCTYPE html&gt;</code></h3>
+				<p>
+					No es una etiqueta HTML; es una instrucción histórica heredada de SGML que en HTML5 quedó reducida a su mínima expresión.
+					<strong>El problema que resuelve ("la sopa"):</strong> En los años 90 las páginas tenían errores de diseño incompatibles con los estándares nuevos. Para no romper internet, los navegadores crearon dos modos matemáticos de cálculo de cajas y layouts:
+				</p>
+				<ul>
+					<li><strong>Quirks Mode (Modo Caprichos):</strong> Se activa si OLVIDAS el <code>&lt;!DOCTYPE html&gt;</code> al inicio (o pones comentarios/texto antes en parsers antiguos). Simula bugs de Internet Explorer 5 y Netscape 4.</li>
+					<li><strong>Standards Mode (Modo Estándar):</strong> Se activa con <code>&lt;!DOCTYPE html&gt;</code>. Garantiza cumplimiento estricto de HTML5 y modelos de caja modernos.</li>
+				</ul>
+			</article>
+		</section>
+
+		<hr>
+
+		<!-- ===================================================================== -->
+		<!-- PARTE III: ANATOMÍA DE UN ELEMENTO Y EL ÁRBOL DOM                     -->
+		<!-- ===================================================================== -->
+		<section id="parte-3-sintaxis">
+			<h2>Parte III: Anatomía Sintáctica de un Elemento HTML5 y el Árbol DOM</h2>
+			<p>Un elemento estándar tiene la forma:</p>
+			<pre><code>&lt;etiqueta atributo="valor" atributo_booleano data-metadato="123"&gt;Contenido hijo&lt;/etiqueta&gt;</code></pre>
+			<dl>
+				<dt>1. Delimitadores <code>&lt;</code> y <code>&gt;</code></dt>
+				<dd>Cambian el estado de la máquina de estados del tokenizador de <em>Data State</em> (texto) a <em>Tag Open State</em> (metadatos de estructura). Si quieres escribir el símbolo matemático "menor que" en una ecuación dentro de texto normal, debes usar la entidad <code>&amp;lt;</code> (<em>less than</em>) o <code>&lt;math&gt;</code> para evitar que el parser crea que abriste una etiqueta.</dd>
+				<dt>2. Atributos (Pares clave-valor y Booleanos)</dt>
+				<dd>Configuran propiedades del nodo. En HTML5 existen: <strong>atributos con valor</strong> (<code>type="email"</code>), <strong>atributos booleanos</strong> (basta su presencia para valer <code>true</code>, ej. <code>required</code>, <code>disabled</code>, <code>multiple</code>; poner <code>disabled="false"</code> ¡sigue siendo verdadero porque el atributo existe!), y <strong>atributos personalizados <code>data-*</code></strong> (vitales en Ciencia de Datos para adjuntar IDs de experimentos, pesos o timestamps sin ensuciar la visualización).</dd>
+				<dt>3. Elementos Vacíos (<em>Void Elements</em>)</dt>
+				<dd>Son exactamente 14 etiquetas que NO pueden tener hijos ni etiqueta de cierre porque representan puntos de inserción o metadatos atómicos: <code>area</code>, <code>base</code>, <code>br</code>, <code>col</code>, <code>embed</code>, <code>hr</code>, <code>img</code>, <code>input</code>, <code>link</code>, <code>meta</code>, <code>source</code>, <code>track</code>, <code>wbr</code> (y el obsoleto <code>param</code>).</dd>
+				<dt>4. Comentarios <code>&lt;!-- ... --&gt;</code></dt>
+				<dd>Nodos del árbol DOM ignorados en la representación visual. No deben contener <code>--&gt;</code> en su interior. En desarrollo sirven para documentar contratos entre HTML, CSS, JS, SQL y APIs.</dd>
+				<dt>5. Entidades de Caracteres (<em>Character References</em>)</dt>
+				<dd>Mecanismo de escape: <code>&amp;lt;</code> (&lt;), <code>&amp;gt;</code> (&gt;), <code>&amp;amp;</code> (&amp;), <code>&amp;quot;</code> (&quot;), <code>&amp;nbsp;</code> (espacio no divisible). Previenen inyección XSS cuando se sanitizan cadenas generadas por usuarios o modelos LLM.</dd>
+				<dt>6. El Árbol DOM (Document Object Model)</dt>
+				<dd>Estructura de árbol en memoria donde cada elemento es un nodo padre/hijo/hermano. En Ciencia de Datos, herramientas como <strong>BeautifulSoup, lxml, Scrapy o Playwright</strong> recorren este árbol usando selectores CSS o expresiones XPath para extraer datasets estructurados desde la Web.</dd>
+			</dl>
+		</section>
+
+		<hr>
+
+		<!-- ===================================================================== -->
+		<!-- PARTE IV: DICCIONARIO ENCICLOPÉDICO DE TODAS LAS ETIQUETAS HTML5      -->
+		<!-- ===================================================================== -->
+		<section id="parte-4-diccionario">
+			<h2>Parte IV: Diccionario Enciclopédico de Etiquetas HTML5 para Ingeniería en Ciencia de Datos</h2>
+			<p>
+				A continuación se desglosa cada familia de elementos de HTML5: qué es, cuál es su modelo/regla, qué problema histórico resuelve y cómo lo explota un Ingeniero en Ciencia de Datos Senior.
+			</p>
+
+			<!-- 1. Raíz y Metadatos -->
+			<details open>
+				<summary><strong>Grupo 1: Raíz del Documento y Metadatos (<code>html</code>, <code>head</code>, <code>title</code>, <code>base</code>, <code>link</code>, <code>meta</code>, <code>style</code>)</strong></summary>
+				<table border="1">
+					<thead>
+						<tr>
+							<th scope="col">Etiqueta</th>
+							<th scope="col">Qué es y Regla/Modelo</th>
+							<th scope="col">La "Sopa" que resuelve</th>
+							<th scope="col">Uso en Ciencia de Datos</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>&lt;html lang="es"&gt;</code></td>
+							<td>Elemento raíz del árbol DOM. Solo contiene un <code>&lt;head&gt;</code> y un <code>&lt;body&gt;</code>.</td>
+							<td>Define los límites del documento y su idioma natural para lectores y parsers.</td>
+							<td>El atributo <code>lang</code> es una señal clave para pipelines de NLP multilingüe al clasificar corpus web (CommonCrawl) por idioma.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;head&gt;</code></td>
+							<td>Contenedor invisible de metadatos técnicos del documento.</td>
+							<td>Separa las instrucciones de máquina (charset, enlaces, título) del contenido legible.</td>
+							<td>Primer nodo que inspeccionan crawlers y scripts de ingesta para extraer fecha, autor, canonical URL y encoding.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;title&gt;</code></td>
+							<td>Título textual único de la pestaña, historial y resultado en buscadores (no admite etiquetas hijas).</td>
+							<td>Permite identificar un documento entre decenas de pestañas o resultados sin abrirlo.</td>
+							<td>Feature de altísimo peso en modelos de clasificación de páginas web, SEO analítico y RAG (Retrieval-Augmented Generation).</td>
+						</tr>
+						<tr>
+							<td><code>&lt;meta&gt;</code></td>
+							<td>Elemento vacío de metadatos clave-valor (<code>charset</code>, <code>name</code>/<code>content</code>, <code>http-equiv</code>).</td>
+							<td>Evita ambigüedades de codificación de bytes y escala móvil (<code>viewport</code>).</td>
+							<td>Extracción de OpenGraph/descripciones en scraping y control de privacidad (<code>noindex</code>) en portales internos de datos.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;link&gt;</code></td>
+							<td>Elemento vacío que enlaza recursos externos (<code>rel="stylesheet"</code>, <code>rel="icon"</code>, <code>rel="canonical"</code>).</td>
+							<td>Reutiliza estilos y recursos sin duplicarlos en cada página.</td>
+							<td><code>rel="canonical"</code> evita ingerir documentos duplicados en datasets de entrenamiento; también enlaza manifiestos de apps MLOps.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;base&gt;</code></td>
+							<td>Define la URL base para todos los enlaces relativos de la página (máximo 1 por documento).</td>
+							<td>Evita romper rutas relativas cuando un reporte se sirve tras un proxy inverso.</td>
+							<td>Crítico en notebooks o reportes servidos bajo rutas dinámicas en Kubernetes Ingress o JupyterHub; los scrapers deben resolverlo con <code>urljoin</code>.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;style&gt;</code></td>
+							<td>Incrusta reglas CSS internas. (Omitido intencionalmente en esta suite para mantener HTML5 puro).</td>
+							<td>Permite estilizado acoplado al documento único.</td>
+							<td>En scraping suele filtrarse y descartarse antes de tokenizar texto para ahorrar cómputo.</td>
+						</tr>
+					</tbody>
+				</table>
+			</details>
+
+			<!-- 2. Seccionado Estructural -->
+			<details open>
+				<summary><strong>Grupo 2: Seccionado Semántico de Página (<code>body</code>, <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>aside</code>, <code>footer</code>, <code>h1</code>&ndash;<code>h6</code>, <code>hgroup</code>, <code>address</code>, <code>search</code>)</strong></summary>
+				<table border="1">
+					<thead>
+						<tr>
+							<th scope="col">Etiqueta</th>
+							<th scope="col">Qué es y Regla/Modelo</th>
+							<th scope="col">La "Sopa" que resuelve</th>
+							<th scope="col">Uso en Ciencia de Datos</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>&lt;body&gt;</code></td>
+							<td>Contenedor único de todo el contenido visible e interactivo del documento.</td>
+							<td>Delimita dónde empieza la interfaz de usuario real.</td>
+							<td>Raíz de extracción para algoritmos de limpieza HTML-to-Markdown usados en entrenamiento de LLMs.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;main&gt;</code></td>
+							<td>Contenido dominante y único de la página (solo 1 visible por documento).</td>
+							<td>Antes de HTML5 todo eran <code>&lt;div id="content"&gt;</code> arbitrarios; lectores y bots no distinguían el menú del artículo.</td>
+							<td><strong>Oro puro para NLP/RAG:</strong> permite extraer el cuerpo útil del documento descartando automáticamente menús y pies de página (boilerplate removal).</td>
+						</tr>
+						<tr>
+							<td><code>&lt;header&gt;</code> / <code>&lt;footer&gt;</code></td>
+							<td>Cabecera introductoria y pie de página o de sección (autor, copyright, links legales).</td>
+							<td>Estandariza dónde van los controles de identidad arriba y metadatos de cierre abajo.</td>
+							<td>En tableros BI y reportes automáticos (Quarto/Jupyter), estructura títulos ejecutivos y metadatos de auditoría (versión de modelo, fecha).</td>
+						</tr>
+						<tr>
+							<td><code>&lt;nav&gt;</code></td>
+							<td>Bloque de enlaces de navegación principales.</td>
+							<td>Permite saltar menús repetitivos en accesibilidad y crawlers.</td>
+							<td>Los crawlers la usan para descubrir rutas del sitio, pero los extractores de texto la excluyen del corpus semántico.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;section&gt;</code> / <code>&lt;article&gt;</code></td>
+							<td><code>section</code> agrupa temas relacionados (idealmente con encabezado); <code>article</code> es una pieza autocontenida y redistribuible.</td>
+							<td>Diferencia un bloque temático de una unidad independiente (como una tarjeta de experimento o noticia).</td>
+							<td>En catálogos de datos o portales de noticias, cada <code>&lt;article&gt;</code> representa una observación o registro independiente para chunking en bases vectoriales.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;aside&gt;</code></td>
+							<td>Contenido tangencialmente relacionado (glosarios, notas laterales, barras de filtros).</td>
+							<td>Evita contaminar el flujo principal con aclaraciones secundarias.</td>
+							<td>Panel de hiperparámetros o advertencias estadísticas laterales en notebooks y dashboards.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;h1&gt;</code> &ndash; <code>&lt;h6&gt;</code> / <code>&lt;hgroup&gt;</code></td>
+							<td>Jerarquía de encabezados (árbol de 6 niveles, no saltar niveles sin razón). <code>hgroup</code> agrupa un título con su subtítulo.</td>
+							<td>Construye el esquema lógico del documento (como los capítulos y subcapítulos de un libro técnico).</td>
+							<td>Define la jerarquía de chunks en pipelines RAG (Parent-Child Document Chunking) preservando el contexto de cada sección.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;search&gt;</code></td>
+							<td>Etiqueta moderna de HTML Living Standard para envolver controles de búsqueda o filtrado.</td>
+							<td>Elimina la necesidad de adivinar qué formulario es la barra de búsqueda.</td>
+							<td>Contenedor estándar de barras de consulta SQL/semántica en catálogos de datos y buscadores empresariales.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;address&gt;</code></td>
+							<td>Información de contacto del autor o responsable del documento/sección.</td>
+							<td>No es para cualquier dirección postal, sino para el responsable de la página.</td>
+							<td>Indica el Data Owner o equipo de guardia (On-Call SRE/MLOps) responsable de un dataset o servicio en producción.</td>
+						</tr>
+					</tbody>
+				</table>
+			</details>
+
+			<!-- 3. Agrupación de Contenido y Textos -->
+			<details open>
+				<summary><strong>Grupo 3: Agrupación de Contenido (<code>p</code>, <code>hr</code>, <code>pre</code>, <code>blockquote</code>, <code>ol</code>, <code>ul</code>, <code>menu</code>, <code>li</code>, <code>dl</code>, <code>dt</code>, <code>dd</code>, <code>figure</code>, <code>figcaption</code>, <code>div</code>)</strong></summary>
+				<table border="1">
+					<thead>
+						<tr>
+							<th scope="col">Etiqueta</th>
+							<th scope="col">Qué es y Regla/Modelo</th>
+							<th scope="col">La "Sopa" que resuelve</th>
+							<th scope="col">Uso en Ciencia de Datos</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>&lt;p&gt;</code></td>
+							<td>Párrafo de flujo continuo. Se cierra automáticamente si empieza otro bloque.</td>
+							<td>Unidad mínima de argumentación escrita desde la edad media.</td>
+							<td>Unidad natural de segmentación de texto para embeddings y análisis de sentimientos.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;pre&gt;</code></td>
+							<td>Texto preformateado: desactiva el colapso de espacios, tabulaciones y saltos de línea.</td>
+							<td>Sin <code>&lt;pre&gt;</code>, el código Python o tablas ASCII perderían su indentación y dejarían de ser legibles o ejecutables.</td>
+							<td>Indispensable para mostrar código Python/R/SQL, stack traces, JSONs, logs de entrenamiento y matrices ASCII.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;ol&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;menu&gt;</code>, <code>&lt;li&gt;</code></td>
+							<td>Listas ordenadas (pasos secuenciales), no ordenadas (conjuntos) y menús de acciones; solo admiten <code>&lt;li&gt;</code> como hijos directos.</td>
+							<td>Estructura enumeraciones y secuencias algorítmicas sin redactar muros de texto.</td>
+							<td>Pasos de un pipeline ETL (<code>&lt;ol&gt;</code>), listas de características/features (<code>&lt;ul&gt;</code>) y barras de comandos (<code>&lt;menu&gt;</code>).</td>
+						</tr>
+						<tr>
+							<td><code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code></td>
+							<td>Lista de descripciones: pares término (<code>dt</code>) &rarr; definición (<code>dd</code>).</td>
+							<td>Representa diccionarios, glosarios y pares clave-valor nativamente.</td>
+							<td><strong>Ideal para esquemas de datos:</strong> Diccionarios de variables (Columna &rarr; Tipo y significado), metadatos de experimentos y linaje.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;figure&gt;</code> y <code>&lt;figcaption&gt;</code></td>
+							<td>Unidad autocontenida (gráfica, diagrama, código, tabla) con su pie descriptivo obligatorio o explicativo.</td>
+							<td>Vincula semánticamente una imagen/gráfica con su leyenda sin que queden huérfanas.</td>
+							<td>Contenedor de gráficas de Matplotlib/Plotly/SVG con su interpretación estadística (ej. "Figura 1: Curva ROC AUC = 0.94").</td>
+						</tr>
+						<tr>
+							<td><code>&lt;blockquote&gt;</code> y <code>&lt;hr&gt;</code></td>
+							<td>Cita extensa (<code>cite</code> con URL origen) y ruptura temática entre escenas/secciones (<code>hr</code> void).</td>
+							<td>Distingue texto citado de texto propio y marca transiciones conceptuales claras.</td>
+							<td>Citas de papers científicos o hallazgos de auditoría y separación entre fases de un reporte analítico.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;div&gt;</code></td>
+							<td>Contenedor genérico SIN significado semántico propio.</td>
+							<td>Último recurso cuando ninguna etiqueta semántica aplica, útil para agrupar nodos para CSS/JS.</td>
+							<td>En aplicaciones React/Dash/Streamlit se abusa de él ("div soup"); un Senior prefiere etiquetas semánticas para accesibilidad y scraping limpio.</td>
+						</tr>
+					</tbody>
+				</table>
+			</details>
+
+			<!-- 4. Semántica a nivel de Texto -->
+			<details open>
+				<summary><strong>Grupo 4: Semántica en Línea (<code>a</code>, <code>em</code>, <code>strong</code>, <code>small</code>, <code>s</code>, <code>cite</code>, <code>q</code>, <code>dfn</code>, <code>abbr</code>, <code>ruby</code>/<code>rt</code>/<code>rp</code>, <code>data</code>, <code>time</code>, <code>code</code>, <code>var</code>, <code>samp</code>, <code>kbd</code>, <code>sub</code>, <code>sup</code>, <code>i</code>, <code>b</code>, <code>u</code>, <code>mark</code>, <code>bdi</code>, <code>bdo</code>, <code>span</code>, <code>br</code>, <code>wbr</code>)</strong></summary>
+				<table border="1">
+					<thead>
+						<tr>
+							<th scope="col">Etiqueta</th>
+							<th scope="col">Qué es y Regla/Modelo</th>
+							<th scope="col">Uso en Ciencia de Datos</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>&lt;a href="..."&gt;</code></td>
+							<td>El hipervínculo (la esencia de la Web). Conecta grafos de documentos mediante URLs, anclas <code>#id</code> o descargas (<code>download</code>).</td>
+							<td>Construcción del Grafo Web (PageRank), navegación entre dashboards, descarga de archivos CSV/Parquet.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;data value="..."&gt;</code></td>
+							<td>Asocia una representación legible por humanos con un valor exacto legible por máquinas en <code>value</code>.</td>
+							<td>Mostrar "$1.2M" en pantalla mientras el atributo guarda <code>value="1200000.00"</code> para que un parser lo lea sin ambigüedad.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;time datetime="..."&gt;</code></td>
+							<td>Marca fechas y duraciones con formato estándar ISO 8601 en <code>datetime</code>.</td>
+							<td>Fundamental para extracción de series temporales (Time Series) sin errores de formato regional (DD/MM vs MM/DD).</td>
+						</tr>
+						<tr>
+							<td><code>&lt;code&gt;</code>, <code>&lt;var&gt;</code>, <code>&lt;samp&gt;</code>, <code>&lt;kbd&gt;</code></td>
+							<td><code>code</code>: fragmento de código; <code>var</code>: variable matemática o de algoritmo (<var>x</var>, <var>&theta;</var>); <code>samp</code>: salida de consola; <code>kbd</code>: teclas pulsadas.</td>
+							<td>Documentación técnica rigurosa de APIs, notebooks, ecuaciones y tutoriales reproducibles.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;sub&gt;</code> y <code>&lt;sup&gt;</code></td>
+							<td>Subíndices y superíndices tipográficos (fuera de MathML).</td>
+							<td>Notación química, exponentes (R<sup>2</sup>), y subíndices de vectores (<var>x</var><sub>i</sub>).</td>
+						</tr>
+						<tr>
+							<td><code>&lt;abbr&gt;</code> y <code>&lt;dfn&gt;</code></td>
+							<td>Abreviatura con expansión en <code>title</code> y término que se está definiendo por primera vez.</td>
+							<td>Estandarizar acrónimos técnicos (ROC, AUC, RMSE, ETL, PII) en documentación de negocio y diccionarios de datos.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;mark&gt;</code></td>
+							<td>Texto resaltado por relevancia en el contexto actual (ej. coincidencia de búsqueda).</td>
+							<td>Resaltar entidades nombradas (NER: Personas, Fechas, Montos) detectadas por un modelo NLP o anomalías en logs.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;s&gt;</code>, <code>&lt;small&gt;</code></td>
+							<td>Importancia grave (<code>strong</code>), énfasis de lectura (<code>em</code>), dato obsoleto/tachado (<code>s</code>), letra pequeña/notas legales (<code>small</code>).</td>
+							<td>Marcar métricas depreciadas (<code>&lt;s&gt;</code>), alertas críticas (<code>&lt;strong&gt;</code>) y disclaimers estadísticos (<code>&lt;small&gt;</code>).</td>
+						</tr>
+						<tr>
+							<td><code>&lt;br&gt;</code> y <code>&lt;wbr&gt;</code></td>
+							<td>Salto de línea forzado (<code>br</code>, void) y oportunidad opcional de quiebre de palabra larga (<code>wbr</code>, void).</td>
+							<td><code>&lt;wbr&gt;</code> evita que hashes SHA-256, UUIDs o nombres largos de columnas desborden las tablas de monitoreo.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;bdi&gt;</code>, <code>&lt;bdo&gt;</code>, <code>&lt;ruby&gt;</code>, <code>&lt;span&gt;</code></td>
+							<td>Aislamiento/dirección bidireccional (árabe/hebreo en corpus multilingües), anotaciones fonéticas y contenedor en línea neutro (<code>span</code>).</td>
+							<td>Seguridad al mostrar nombres de usuario en datasets internacionales sin invertir el texto alrededor (Trojan Source / Bidi safety).</td>
+						</tr>
+					</tbody>
+				</table>
+			</details>
+
+			<!-- 5. Ediciones, Multimedia, Embebidos y MathML/SVG -->
+			<details open>
+				<summary><strong>Grupo 5: Ediciones, Multimedia, Contenido Embebido y Gráficos/Matemáticas (<code>ins</code>, <code>del</code>, <code>img</code>, <code>picture</code>, <code>source</code>, <code>audio</code>, <code>video</code>, <code>track</code>, <code>iframe</code>, <code>embed</code>, <code>object</code>, <code>map</code>, <code>area</code>, <code>canvas</code>, <code>svg</code>, <code>math</code>)</strong></summary>
+				<table border="1">
+					<thead>
+						<tr>
+							<th scope="col">Etiqueta</th>
+							<th scope="col">Qué es y Regla/Modelo</th>
+							<th scope="col">Uso en Ciencia de Datos</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>&lt;ins&gt;</code> y <code>&lt;del&gt;</code></td>
+							<td>Texto insertado o eliminado con atributos <code>cite</code> y <code>datetime</code>.</td>
+							<td>Auditoría de cambios en prompts, reglas de negocio o etiquetas humanas (diffs de datos).</td>
+						</tr>
+						<tr>
+							<td><code>&lt;img&gt;</code>, <code>&lt;picture&gt;</code>, <code>&lt;source&gt;</code></td>
+							<td>Imágenes (<code>alt</code> obligatorio para accesibilidad) y selección responsiva/por formato (WebP/AVIF).</td>
+							<td>Visualización de imágenes médicas/satelitales en Computer Vision; el atributo <code>alt</code> es fuente de pares imagen-texto para modelos multimodales (CLIP).</td>
+						</tr>
+						<tr>
+							<td><code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;track&gt;</code></td>
+							<td>Reproducción nativa de audio/video y pistas de subtítulos WebVTT (<code>&lt;track&gt;</code>).</td>
+							<td>Inspección de datasets de reconocimiento de voz (ASR/Whisper), transcripciones y visión por computadora en video.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;canvas&gt;</code> y <code>&lt;svg&gt;</code></td>
+							<td><code>canvas</code>: lienzo de píxeles raster (2D/WebGL); <code>svg</code>: gráficos vectoriales XML escalables integrados en el DOM.</td>
+							<td><code>canvas</code> renderiza millones de puntos sin saturar el DOM (WebGL/Deck.gl); <code>svg</code> renderiza gráficas estadísticas interactivas (D3.js, Vega-Lite) y árboles de decisión.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;math&gt;</code> (MathML)</td>
+							<td>Lenguaje de marcado matemático nativo de HTML5 (estándar en navegadores modernos).</td>
+							<td>Renderizado exacto de ecuaciones de álgebra lineal, probabilidad, gradiente descendente y ecuaciones diferenciales sin dependencias externas.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;iframe&gt;</code>, <code>&lt;object&gt;</code>, <code>&lt;embed&gt;</code></td>
+							<td>Contextos de navegación anidados y documentos externos (PDFs, apps aisladas con <code>sandbox</code>).</td>
+							<td>Incrustar dashboards de Tableau/Grafana/Streamlit o visores de PDFs científicos dentro de portales corporativos con aislamiento de seguridad.</td>
+						</tr>
+					</tbody>
+				</table>
+			</details>
+
+			<!-- 6. Datos Tabulares -->
+			<details open>
+				<summary><strong>Grupo 6: Datos Tabulares (<code>table</code>, <code>caption</code>, <code>colgroup</code>, <code>col</code>, <code>thead</code>, <code>tbody</code>, <code>tfoot</code>, <code>tr</code>, <code>th</code>, <code>td</code>)</strong></summary>
+				<table border="1">
+					<thead>
+						<tr>
+							<th scope="col">Etiqueta</th>
+							<th scope="col">Qué es y Regla/Modelo</th>
+							<th scope="col">La "Sopa" que resuelve y Uso en Ciencia de Datos</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>&lt;table&gt;</code> y <code>&lt;caption&gt;</code></td>
+							<td>Matriz bidimensional de datos (nunca para diseño visual de página). <code>caption</code> da título a la tabla.</td>
+							<td>Representación nativa de DataFrames (Pandas/Polars), resultados SQL y matrices de confusión.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code></td>
+							<td>Separa encabezados de filas de datos y filas de resumen/totales.</td>
+							<td>Permite repetir encabezados al imprimir reportes largos, fijar cabeceras al hacer scroll y evitar que scripts de scraping mezclen los totales con las observaciones.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;th scope="col|row"&gt;</code> y <code>&lt;td&gt;</code></td>
+							<td>Celda de encabezado (con eje <code>scope</code>) vs celda de dato (con <code>colspan</code> / <code>rowspan</code>).</td>
+							<td><code>pandas.read_html()</code> interpreta automáticamente <code>&lt;thead&gt;</code>, <code>&lt;th&gt;</code> y <code>colspan</code> para convertir tablas web en DataFrames limpios.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;colgroup&gt;</code> y <code>&lt;col&gt;</code></td>
+							<td>Agrupa columnas lógicamente para aplicar atributos o estilos por columna completa sin repetirlos en cada <code>&lt;td&gt;</code>.</td>
+							<td>Diferenciar visualmente columnas de features de entrada frente a columnas de predicción o métricas de error.</td>
+						</tr>
+					</tbody>
+				</table>
+			</details>
+
+			<!-- 7. Formularios, Controles e Interactividad -->
+			<details open>
+				<summary><strong>Grupo 7: Formularios, Validación Nativa e Interactividad Sin JS (<code>form</code>, <code>label</code>, <code>input</code>, <code>button</code>, <code>select</code>, <code>datalist</code>, <code>optgroup</code>, <code>option</code>, <code>textarea</code>, <code>output</code>, <code>progress</code>, <code>meter</code>, <code>fieldset</code>, <code>legend</code>, <code>details</code>, <code>summary</code>, <code>dialog</code>)</strong></summary>
+				<table border="1">
+					<thead>
+						<tr>
+							<th scope="col">Etiqueta</th>
+							<th scope="col">Qué es y Regla/Modelo</th>
+							<th scope="col">Uso en Ciencia de Datos</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>&lt;form&gt;</code>, <code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code></td>
+							<td>Envía pares clave-valor por HTTP (<code>GET</code>/<code>POST</code>, <code>enctype="multipart/form-data"</code> para archivos). <code>fieldset</code> agrupa controles relacionados.</td>
+							<td>Captura de hiperparámetros, subida de datasets CSV/Parquet, filtros de consultas SQL y formularios de inferencia en tiempo real.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;label for="id"&gt;</code></td>
+							<td>Vincula una etiqueta descriptiva con un control. Aumenta el área clickeable y permite accesibilidad.</td>
+							<td>Documentación clara de cada feature o parámetro en herramientas internas de MLOps.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;input type="..."&gt;</code></td>
+							<td>Control polimórfico (22 tipos en HTML5: <code>text</code>, <code>number</code>, <code>range</code>, <code>date</code>, <code>datetime-local</code>, <code>email</code>, <code>url</code>, <code>search</code>, <code>file</code>, <code>checkbox</code>, <code>radio</code>, <code>hidden</code>, <code>password</code>, <code>color</code>...).</td>
+							<td>Sliders de umbral de clasificación (<code>range</code>), carga de modelos ONNX/CSV (<code>file</code>), rangos de fechas de series temporales (<code>date</code>), validación nativa con <code>min</code>, <code>max</code>, <code>step</code> y <code>pattern</code>.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;select&gt;</code>, <code>&lt;optgroup&gt;</code>, <code>&lt;option&gt;</code>, <code>&lt;datalist&gt;</code></td>
+							<td>Listas cerradas (<code>select</code>) y sugerencias con entrada libre (<code>datalist</code>).</td>
+							<td>Elegir algoritmo (XGBoost, LightGBM, Transformer), entorno (Dev/Staging/Prod) o autocompletar nombres de tablas entre miles disponibles.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;textarea&gt;</code></td>
+							<td>Entrada multilínea que preserva espacios y saltos de línea.</td>
+							<td>Editor de queries SQL, prompts de LLMs, JSON de entrada para endpoints de inferencia y notas de etiquetado.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;progress&gt;</code> vs <code>&lt;meter&gt;</code></td>
+							<td><code>progress</code>: avance temporal de una tarea (ej. época 45/100); <code>meter</code>: medida escalar en rango conocido con umbrales <code>low</code>, <code>high</code>, <code>optimum</code> (ej. uso de GPU o Data Drift).</td>
+							<td>Monitoreo de entrenamiento en curso (<code>&lt;progress&gt;</code>) vs salud de métricas como precisión, F1-score o PSI de drift (<code>&lt;meter&gt;</code>).</td>
+						</tr>
+						<tr>
+							<td><code>&lt;output&gt;</code></td>
+							<td>Representa el resultado de un cálculo o acción del usuario (con atributo <code>for</code>).</td>
+							<td>Mostrar la predicción calculada (ej. probabilidad de fraude = 0.87) tras enviar parámetros.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;details&gt;</code> y <code>&lt;summary&gt;</code></td>
+							<td>Acordeón nativo colapsable/expandible en HTML5 SIN JavaScript.</td>
+							<td>Ocultar trazas largas, planes de ejecución <code>EXPLAIN ANALYZE</code>, definiciones completas o hiperparámetros secundarios hasta que el ingeniero los necesite.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;dialog&gt;</code></td>
+							<td>Ventana modal o alerta nativa del estándar HTML5 (con atributo <code>open</code>).</td>
+							<td>Confirmación de operaciones destructivas (ej. rollback de modelo en producción o borrado de tabla en Data Lake).</td>
+						</tr>
+					</tbody>
+				</table>
+			</details>
+
+			<!-- 8. Scripting y Plantillas -->
+			<details open>
+				<summary><strong>Grupo 8: Soporte de Scripts y Plantillas Web (<code>script</code>, <code>noscript</code>, <code>template</code>, <code>slot</code>)</strong></summary>
+				<table border="1">
+					<thead>
+						<tr>
+							<th scope="col">Etiqueta</th>
+							<th scope="col">Qué es y Regla/Modelo</th>
+							<th scope="col">Uso en Ciencia de Datos</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><code>&lt;script&gt;</code></td>
+							<td>Incrusta o enlaza JavaScript ejecutable o bloques de datos (<code>type="application/json"</code> o <code>application/ld+json</code>). (No ejecutado en esta suite pura).</td>
+							<td>Incluso sin JS ejecutable, <code>&lt;script type="application/ld+json"&gt;</code> incrusta Schema.org (ej. metadatos de Dataset de Google Dataset Search).</td>
+						</tr>
+						<tr>
+							<td><code>&lt;noscript&gt;</code></td>
+							<td>Contenido de respaldo cuando JavaScript está deshabilitado o bloqueado.</td>
+							<td>Mostrar tablas HTML estáticas de respaldo cuando el navegador o un scraper no ejecuta librerías de gráficos JS.</td>
+						</tr>
+						<tr>
+							<td><code>&lt;template&gt;</code> y <code>&lt;slot&gt;</code></td>
+							<td>Fragmentos DOM inertes (no se renderizan hasta clonarse) y puntos de inserción en Web Components.</td>
+							<td>Plantillas reutilizables para renderizar miles de filas de métricas o tarjetas de experimentos en tiempo real.</td>
+						</tr>
+					</tbody>
+				</table>
+			</details>
+		</section>
+	</main>
+
+	<footer>
+		<hr>
+		<p>
+			<small>
+				<a href="index.html">Portal Maestro</a> |
+				Siguiente aplicación recomendada: <a href="02-ingesta-etl-y-conectores.html">02. Consola de Ingesta, Pipelines ETL/ELT e IoT &rarr;</a>
+			</small>
+		</p>
+	</footer>
+</body>
+</html>

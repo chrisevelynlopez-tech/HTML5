@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Esto es un título y aquí se pone: Catálogo de Datos, Linaje (Data Lineage), Gobernanza y Seguridad TI</title>
+	<!-- #aquí se conecta con CSS: diagrama interactivo tipo grafo DAG de linaje columna a columna y badges de clasificación PII/Confidencial -->
+	<!-- #aquí se conecta con JavaScript: librería de grafos (Cytoscape.js / D3) para navegar el linaje upstream y downstream -->
+</head>
+<body>
+	<header>
+		<nav aria-label="Navegación global">
+			<a href="index.html">&larr; Portal Maestro</a> |
+			<a href="02-ingesta-etl-y-conectores.html">&larr; Ingesta ETL</a> |
+			<a href="04-explorador-sql-y-nosql.html">Siguiente: Explorador SQL/NoSQL &rarr;</a>
+		</nav>
+		<h1>Catálogo Corporativo de Datos, Linaje y Seguridad de Información</h1>
+		<p>
+			Herramienta de gobernanza (estilo DataHub / OpenMetadata / Purview) para descubrir tablas, auditar
+			<abbr title="Personally Identifiable Information">PII</abbr>, validar cumplimiento legal y trazar el origen exacto de cada variable antes de entrenar modelos.
+		</p>
+	</header>
+
+	<main>
+		<section aria-labelledby="busqueda-catalogo">
+			<h2 id="busqueda-catalogo">1. Descubrimiento de Activos de Datos</h2>
+			<search>
+				<!-- #aquí se conecta con ElasticSearch / OpenSearch + SQL Metadata Store para filtrar por tabla, columna, dueño o etiqueta de seguridad -->
+				<form action="/catalog/search" method="get">
+					<label for="cat-search">Buscar tabla, colección NoSQL o término de negocio:</label>
+					<input type="search" id="cat-search" name="q" placeholder="Ej. pacientes_diagnostico, churn_score">
+					<label for="layer-filter">Capa Medallion:</label>
+					<select id="layer-filter" name="layer">
+						<option value="all">Todas</option>
+						<option value="bronze">Bronze (Crudo)</option>
+						<option value="silver">Silver (Limpio/Conformado)</option>
+						<option value="gold">Gold (Analítico/Features)</option>
+					</select>
+					<button type="submit">Filtrar Catálogo</button>
+				</form>
+			</search>
+		</section>
+
+		<hr>
+
+		<section aria-labelledby="ficha-tabla">
+			<h2 id="ficha-tabla">2. Ficha Técnica de Dataset: <code>gold.salud_cohorte_pacientes_v2</code></h2>
+			<p>
+				<mark>Clasificación: Confidencial / Datos Sensibles de Salud (Enmascaramiento Dinámico Activo)</mark> |
+				Propietario (<dfn>Data Owner</dfn>): <address>Dra. Elena Vargas &mdash; <a href="mailto:gobernanza-datos@org.ejemplo">gobernanza-datos@org.ejemplo</a></address>
+			</p>
+
+			<h3>Diccionario de Columnas y Reglas de Seguridad TI</h3>
+			<!-- #aquí se conecta con SQL: SELECT column_name, data_type, pii_tag, masking_policy FROM information_schema.governance_catalog -->
+			<table border="1">
+				<caption>Esquema Gobernado y Políticas de Enmascaramiento</caption>
+				<thead>
+					<tr>
+						<th scope="col">Columna</th>
+						<th scope="col">Tipo</th>
+						<th scope="col">Sensibilidad</th>
+						<th scope="col">Política de Seguridad / Enmascaramiento</th>
+						<th scope="col">Completitud</th>
+						<th scope="col">Descripción Semántica</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row"><code>paciente_token_id</code></th>
+						<td><code>STRING (SHA-256)</code></td>
+						<td>Pseudonimizado</td>
+						<td>Hash irreversible con salt rotativo en Vault</td>
+						<td><meter value="1.0" min="0" max="1">100%</meter> 100%</td>
+						<td>Identificador único pseudonimizado del paciente.</td>
+					</tr>
+					<tr>
+						<th scope="row"><code>curp_enmascarada</code></th>
+						<td><code>STRING</code></td>
+						<td><strong>PII Crítico</strong></td>
+						<td>Solo visible para rol <code>ROLE_COMPLIANCE_AUDITOR</code>; resto ve <code>****</code></td>
+						<td><meter value="0.992" min="0" max="1">99.2%</meter> 99.2%</td>
+						<td>Clave de registro poblacional sujeta a LFPDPPP / HIPAA.</td>
+					</tr>
+					<tr>
+						<th scope="row"><code>codigo_cie10</code></th>
+						<td><code>STRING</code></td>
+						<td>Uso Analítico</td>
+						<td>Acceso permitido para Ciencia de Datos</td>
+						<td><meter value="0.985" min="0" max="1">98.5%</meter> 98.5%</td>
+						<td>Código internacional de diagnóstico clínico (CIE-10).</td>
+					</tr>
+					<tr>
+						<th scope="row"><code>edad_rango_quinquenal</code></th>
+						<td><code>STRING</code></td>
+						<td>K-Anonimidad (k=10)</td>
+						<td>Generalización en rangos de 5 años para evitar reidentificación</td>
+						<td><meter value="1.0" min="0" max="1">100%</meter> 100%</td>
+						<td>Edad agrupada (ej. <code>30-34</code>, <code>35-39</code>).</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<h3>Linaje de Datos (Data Lineage: Upstream &rarr; Downstream)</h3>
+			<!-- #aquí va el algoritmo: Búsqueda en Anchura (BFS) sobre el grafo de metadatos SQL/dbt para detectar impacto antes de modificar una columna -->
+			<dl>
+				<dt>Fuentes Origen (Upstream)</dt>
+				<dd>
+					<code>erp_hospital.admisiones_postgres</code> + <code>laboratorio_hl7_stream</code>
+					&rarr; <code>bronze.raw_admisiones</code> &rarr; <code>silver.pacientes_dedup</code>
+				</dd>
+				<dt>Transformación Aplicada</dt>
+				<dd>Tokenización HMAC-SHA256 + K-anonimidad (<math><mi>k</mi><mo>&#x2265;</mo><mn>10</mn></math>) + limpieza de códigos CIE-10 inválidos.</dd>
+				<dt>Consumidores (Downstream)</dt>
+				<dd>
+					<ul>
+						<li>Modelo ML: <code>prediccion_reingreso_hospitalario_v3</code></li>
+						<li>Tablero BI: <a href="10-bi-tableros-y-toma-decisiones.html">Panel Epidemiológico y Salud</a></li>
+					</ul>
+				</dd>
+			</dl>
+		</section>
+
+		<hr>
+
+		<section aria-labelledby="solicitud-acceso">
+			<h2 id="solicitud-acceso">3. Solicitud de Acceso RBAC y Auditoría de Cumplimiento</h2>
+			<!-- #aquí se conecta con Backend IAM / Okta / Apache Ranger para aprobar acceso temporal (JIT) con trazabilidad -->
+			<form action="/governance/access-request" method="post">
+				<fieldset>
+					<legend>Solicitar Permiso de Lectura (Principio de Mínimo Privilegio)</legend>
+					<p>
+						<label for="rol-solicitado">Rol requerido:</label>
+						<select id="rol-solicitado" name="role">
+							<option value="ds_anonymized">Científico de Datos (Solo columnas anonimizadas)</option>
+							<option value="ml_pipeline">Cuenta de Servicio MLOps (Solo Feature Store)</option>
+							<option value="auditor">Auditoría de Sesgos y Equidad (Fairness)</option>
+						</select>
+					</p>
+					<p>
+						<label for="ttl-dias">Duración del acceso temporal (días):</label>
+						<input type="number" id="ttl-dias" name="ttl_days" min="1" max="90" value="30" required>
+					</p>
+					<p>
+						<label for="justificacion">Justificación de negocio / Ticket Jira:</label><br>
+						<textarea id="justificacion" name="justification" rows="3" cols="60" placeholder="Ej. JIRA-4821: Reentrenamiento de modelo de riesgo clínico Q4" required></textarea>
+					</p>
+					<button type="submit">Enviar Solicitud al Data Owner</button>
+				</fieldset>
+			</form>
+		</section>
+	</main>
+
+	<footer>
+		<hr>
+		<p><small><a href="index.html">Portal Maestro</a> | Catálogo y Gobernanza de Datos (HTML5 Puro)</small></p>
+	</footer>
+</body>
+</html>

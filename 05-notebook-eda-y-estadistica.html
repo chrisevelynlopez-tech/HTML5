@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Esto es un título y aquí se pone: Notebook de EDA, Estadística Avanzada, Cálculo, Procesos Estocásticos y Métodos Numéricos</title>
+	<!-- #aquí se conecta con CSS: diseño de celdas estilo JupyterLab / Quarto (In [1]:, Out [1]:) y tipografía de fórmulas MathML -->
+	<!-- #aquí se conecta con JavaScript: Kernel WebSocket (Jupyter Kernel Gateway / Pyodide / R / Julia) para ejecutar celdas en vivo y renderizar Plotly/Vega-Lite sobre <canvas> -->
+</head>
+<body>
+	<header>
+		<nav aria-label="Navegación global">
+			<a href="index.html">&larr; Portal Maestro</a> |
+			<a href="04-explorador-sql-y-nosql.html">&larr; Explorador SQL/NoSQL</a> |
+			<a href="06-laboratorio-ml-dl-nlp.html">Siguiente: Laboratorio ML, DL y NLP &rarr;</a>
+		</nav>
+		<h1>Notebook Científico: EDA, Matemáticas Avanzadas, Estadística y Procesos Estocásticos</h1>
+		<p>
+			Entorno multi-kernel (<abbr title="Python, R, Julia, Java, Scala">Python / R / Julia / Scala</abbr>) donde el ingeniero expresa hipótesis mediante
+			modelos matemáticos (<math><mtext>MathML HTML5</mtext></math>), pruebas estadísticas, ecuaciones diferenciales, métodos numéricos y visualización exploratoria.
+		</p>
+	</header>
+
+	<main>
+		<!-- Selector de Kernel -->
+		<section aria-labelledby="kernel-config">
+			<h2 id="kernel-config">1. Selección de Kernel y Lenguaje de Cómputo</h2>
+			<!-- #aquí se conecta con Jupyter Server API: POST /api/sessions para instanciar el kernel seleccionado -->
+			<form action="/notebook/kernel" method="post">
+				<label for="kernel-lang">Lenguaje del Notebook:</label>
+				<select id="kernel-lang" name="kernel">
+					<option value="python3">Python 3.12 (Polars, NumPy, SciPy, Statsmodels)</option>
+					<option value="ir">R 4.4 (Tidyverse, lme4, Survival Analysis)</option>
+					<option value="julia">Julia 1.11 (DifferentialEquations.jl, Flux.jl)</option>
+					<option value="scala">Scala 2.13 (Apache Spark MLlib / Breeze)</option>
+				</select>
+				<button type="submit">Reiniciar Kernel</button>
+			</form>
+		</section>
+
+		<hr>
+
+		<!-- Celda 1: Fundamento Matemático (Álgebra Lineal, Cálculo y EDO/SDE) -->
+		<article aria-labelledby="celda-mate">
+			<h2 id="celda-mate">2. Formulación Matemática Nativa con MathML (Cálculo, Probabilidad y Procesos Estocásticos)</h2>
+			<p>HTML5 integra <strong>MathML</strong> de forma nativa sin librerías externas. Un Senior Data Scientist documenta la matemática detrás del código:</p>
+			<ul>
+				<li>
+					<strong>Teorema de Bayes (Inferencia Estadística):</strong>
+					<math display="inline">
+						<mi>P</mi><mo>(</mo><mi>&#x03B8;</mi><mo>|</mo><mi>D</mi><mo>)</mo>
+						<mo>=</mo>
+						<mfrac>
+							<mrow><mi>P</mi><mo>(</mo><mi>D</mi><mo>|</mo><mi>&#x03B8;</mi><mo>)</mo><mo>&#x22C5;</mo><mi>P</mi><mo>(</mo><mi>&#x03B8;</mi><mo>)</mo></mrow>
+							<mrow><mo>&#x222B;</mo><mi>P</mi><mo>(</mo><mi>D</mi><mo>|</mo><mi>&#x03B8;</mi><mo>)</mo><mi>P</mi><mo>(</mo><mi>&#x03B8;</mi><mo>)</mo><mspace width="0.2em"/><mi>d</mi><mi>&#x03B8;</mi></mrow>
+						</mfrac>
+					</math>
+				</li>
+				<li>
+					<strong>Gradiente Descendente en Varias Variables (Optimización de Pérdida):</strong>
+					<math display="inline">
+						<msub><mi>&#x03B8;</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub>
+						<mo>=</mo>
+						<msub><mi>&#x03B8;</mi><mi>t</mi></msub>
+						<mo>-</mo>
+						<mi>&#x03B7;</mi><msub><mo>&#x2207;</mo><mi>&#x03B8;</mi></msub>
+						<mi>L</mi><mo>(</mo><msub><mi>&#x03B8;</mi><mi>t</mi></msub><mo>)</mo>
+					</math>
+				</li>
+				<li>
+					<strong>Proceso Estocástico / Movimiento Browniano Geométrico (Finanzas y Riesgo):</strong>
+					<math display="inline">
+						<mi>d</mi><msub><mi>S</mi><mi>t</mi></msub>
+						<mo>=</mo>
+						<mi>&#x03BC;</mi><msub><mi>S</mi><mi>t</mi></msub><mspace width="0.2em"/><mi>d</mi><mi>t</mi>
+						<mo>+</mo>
+						<mi>&#x03C3;</mi><msub><mi>S</mi><mi>t</mi></msub><mspace width="0.2em"/><mi>d</mi><msub><mi>W</mi><mi>t</mi></msub>
+					</math>
+				</li>
+				<li>
+					<strong>Descomposición en Valores Singulares (Álgebra Lineal / PCA):</strong>
+					<math display="inline">
+						<mi>X</mi><mo>=</mo><mi>U</mi><mi>&#x03A3;</mi><msup><mi>V</mi><mi>T</mi></msup>
+					</math>
+				</li>
+			</ul>
+		</article>
+
+		<hr>
+
+		<!-- Celda 2: Código Python / R / Julia y Salida Tabular -->
+		<article aria-labelledby="celda-eda">
+			<h2 id="celda-eda">3. Celda de Análisis Exploratorio (EDA) y Pruebas de Hipótesis</h2>
+			<!-- #aquí va el algoritmo: Test no paramétrico de Mann-Whitney U, prueba de normalidad Shapiro-Wilk, detección de outliers por IQR y método numérico Newton-Raphson para MLE -->
+			<p><strong>Entrada <code>In [14]</code> (Python):</strong></p>
+			<pre><code>import polars as pl
+from scipy import stats
+
+df = pl.read_parquet("s3://gold-lakehouse/ventas_mensuales.parquet")
+stat, p_val = stats.mannwhitneyu(
+    df.filter(pl.col("grupo") == "tratamiento")["conversion"],
+    df.filter(pl.col("grupo") == "control")["conversion"],
+    alternative="greater"
+)
+print(f"U-stat={stat:.2f}, p-value={p_val:.6e}")</code></pre>
+
+			<p><strong>Salida <code>Out [14]</code>:</strong></p>
+			<pre><samp>U-stat=18492041.00, p-value=1.428019e-07 (Se rechaza H0 con alpha=0.01)</samp></pre>
+
+			<h3>Resumen Estadístico Descriptivo</h3>
+			<table border="1">
+				<caption>Estadísticos de Dispersión, Tendencia Central y Asimetría</caption>
+				<thead>
+					<tr>
+						<th scope="col">Variable</th>
+						<th scope="col">N válido</th>
+						<th scope="col">Media (<var>&mu;</var>)</th>
+						<th scope="col">Desv. Est. (<var>&sigma;</var>)</th>
+						<th scope="col">Mediana (Q2)</th>
+						<th scope="col"><abbr title="Rango Intercuartílico">IQR</abbr></th>
+						<th scope="col">Asimetría (Skew)</th>
+						<th scope="col">p-valor Shapiro-Wilk</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row"><code>ticket_promedio_mxn</code></th>
+						<td><data value="125000">125,000</data></td>
+						<td><data value="842.30">842.30</data></td>
+						<td><data value="315.40">315.40</data></td>
+						<td><data value="760.00">760.00</data></td>
+						<td><data value="410.50">410.50</data></td>
+						<td><data value="1.84">+1.84</data> (Cola derecha)</td>
+						<td><data value="0.0001">0.0001</data> (No normal)</td>
+					</tr>
+					<tr>
+						<th scope="row"><code>dias_desde_ultima_compra</code></th>
+						<td><data value="125000">125,000</data></td>
+						<td><data value="28.4">28.4</data></td>
+						<td><data value="19.2">19.2</data></td>
+						<td><data value="22.0">22.0</data></td>
+						<td><data value="24.0">24.0</data></td>
+						<td><data value="0.92">+0.92</data></td>
+						<td><data value="0.0023">0.0023</data></td>
+					</tr>
+				</tbody>
+			</table>
+		</article>
+
+		<hr>
+
+		<!-- Celda 3: Visualización de Datos (Canvas + Fallback HTML5) -->
+		<article aria-labelledby="celda-viz">
+			<h2 id="celda-viz">4. Comunicación y Visualización de Datos (Distribución, 2D/3D y Métodos Numéricos)</h2>
+			<figure>
+				<!-- #aquí se conecta con JavaScript (Plotly / Vega-Lite / ECharts / WebGL 3D): renderizado de histograma KDE, Q-Q Plot y trayectoria de Runge-Kutta RK4 en 3D -->
+				<canvas id="eda-plot-canvas" width="700" height="300">
+					Gráfica interactiva pendiente de renderizado JS: Distribución bimodal de ticket promedio y proyección PCA 3D.
+					Representación textual alternativa: el 80% de los clientes gasta entre $350 y $1,170 MXN; existe una cola larga de clientes corporativos &gt; $3,000 MXN.
+				</canvas>
+				<figcaption>
+					<strong>Figura 1:</strong> Estimación de Densidad por Kernel (KDE) y Proyección Vectorial 3D de Componentes Principales (Varianza explicada: 84.7%).
+				</figcaption>
+			</figure>
+		</article>
+	</main>
+
+	<footer>
+		<hr>
+		<p><small><a href="index.html">Portal Maestro</a> | Notebook EDA y Estadística Avanzada (HTML5 Puro)</small></p>
+	</footer>
+</body>
+</html>

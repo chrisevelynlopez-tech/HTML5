@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Esto es un título y aquí se pone: Plataforma de Anotación, Etiquetado de Datos y Human-in-the-Loop (RLHF)</title>
+	<!-- #aquí se conecta con CSS: interfaz de doble columna para comparar respuestas de LLM (A vs B) y canvas superpuesto sobre imagen médica/satelital -->
+	<!-- #aquí se conecta con JavaScript: atajos de teclado (1, 2, 3) y dibujo de polígonos/bounding boxes sobre <canvas> -->
+</head>
+<body>
+	<header>
+		<nav aria-label="Navegación global">
+			<a href="index.html">&larr; Portal Maestro</a> |
+			<a href="10-bi-tableros-y-toma-decisiones.html">&larr; Tablero Ejecutivo BI</a> |
+			<a href="12-portal-documentacion-api-y-requerimientos.html">Siguiente: Portal APIs y Requerimientos &rarr;</a>
+		</nav>
+		<h1>Plataforma de Etiquetado de Datos, Active Learning y RLHF</h1>
+		<p>
+			La calidad de un modelo de IA depende de sus etiquetas (<dfn>Garbage In, Garbage Out</dfn>). Aquí los expertos de dominio y científicos de datos
+			etiquetan textos, imágenes, audios y preferencias para <abbr title="Reinforcement Learning from Human Feedback">RLHF</abbr>.
+		</p>
+	</header>
+
+	<main>
+		<!-- Cola de Trabajo -->
+		<section aria-labelledby="progreso-anotacion">
+			<h2 id="progreso-anotacion">1. Estado de la Cola de Active Learning</h2>
+			<p>
+				Lote actual: <code>batch_nlp_soporte_2026_12</code> |
+				Avance: <progress value="342" max="500">342 / 500</progress> (342 de 500 muestras) |
+				Acuerdo Inter-Anotador (<abbr title="Cohen's Kappa">Kappa &kappa;</abbr>): <meter value="0.86" min="0" max="1" low="0.6" high="0.8" optimum="0.9">0.86</meter> 0.86 (Excelente).
+			</p>
+		</section>
+
+		<hr>
+
+		<!-- Tarea 1: RLHF / Clasificación NLP -->
+		<section aria-labelledby="tarea-rlhf">
+			<h2 id="tarea-rlhf">2. Evaluación Humana para Alineación de LLM (RLHF) y Clasificación NLP</h2>
+			<!-- #aquí se conecta con Backend Python (Label Studio / Argilla) + Algoritmo Bradley-Terry Reward Modeling -->
+			<article>
+				<h3>Prompt del Usuario (Muestra #343 &mdash; Entropía del modelo: 0.91)</h3>
+				<blockquote>
+					"Necesito calcular el intervalo de confianza al 95% de una proporción binomial cuando solo tengo 12 observaciones y 0 éxitos."
+				</blockquote>
+
+				<form action="/annotations/submit-rlhf" method="post">
+					<input type="hidden" name="sample_id" value="343">
+					<fieldset>
+						<legend>Comparación de Respuestas Candidatas</legend>
+						<p><strong>Respuesta A:</strong> "Usa la aproximación normal de Wald: p &plusmn; 1.96 * sqrt(p(1-p)/n), lo que da [0, 0]."</p>
+						<p><strong>Respuesta B:</strong> "Con n=12 y 0 éxitos, la aproximación normal de Wald colapsa a [0,0]. Debe usarse el intervalo de Wilson o el método exacto de Clopper-Pearson (Regla de Tres: 3/n = 25% límite superior)."</p>
+						<p>
+							<input type="radio" id="pref-a" name="preference" value="A">
+							<label for="pref-a">Respuesta A es mejor (<kbd>1</kbd>)</label><br>
+							<input type="radio" id="pref-b" name="preference" value="B" required>
+							<label for="pref-b">Respuesta B es mejor (<kbd>2</kbd>)</label><br>
+							<input type="radio" id="pref-tie" name="preference" value="tie">
+							<label for="pref-tie">Empate (<kbd>3</kbd>)</label>
+						</p>
+						<p>
+							<label for="hallucination">¿Contiene alucinaciones matemáticas?</label>
+							<input type="checkbox" id="hallucination" name="has_hallucination" value="yes">
+							<label for="hallucination">Sí, marcar la Respuesta A como alucinación estadística</label>
+						</p>
+						<button type="submit">Guardar Etiqueta y Cargar Siguiente</button>
+					</fieldset>
+				</form>
+			</article>
+		</section>
+
+		<hr>
+
+		<!-- Tarea 2: Visión por Computadora / Audio -->
+		<section aria-labelledby="tarea-multimodal">
+			<h2 id="tarea-multimodal">3. Validación Multimodal (Visión por Computadora y Audio ASR)</h2>
+			<figure>
+				<!-- #aquí se conecta con JavaScript (Canvas 2D Overlay) para capturar coordenadas [x_min, y_min, x_max, y_max] de detección de objetos -->
+				<canvas id="cv-bbox-canvas" width="512" height="256">
+					Imagen satelital/industrial de muestra para anotación de Bounding Boxes.
+				</canvas>
+				<figcaption>Muestra de Visión por Computadora: Detección de grietas en panel solar.</figcaption>
+			</figure>
+			<form action="/annotations/submit-bbox" method="post">
+				<label for="bbox-class">Clase del objeto:</label>
+				<select id="bbox-class" name="class_label">
+					<option value="grieta_critica">Grieta Crítica</option>
+					<option value="suciedad">Suciedad / Sombra</option>
+					<option value="normal">Panel Normal</option>
+				</select>
+				<label for="bbox-coords">Coordenadas YOLO normalizadas (x, y, w, h):</label>
+				<input type="text" id="bbox-coords" name="coords" value="0.45 0.32 0.18 0.24" pattern="^[0-9.\s]+$">
+				<button type="submit">Confirmar Bounding Box</button>
+			</form>
+		</section>
+	</main>
+
+	<footer>
+		<hr>
+		<p><small><a href="index.html">Portal Maestro</a> | Plataforma de Etiquetado y RLHF (HTML5 Puro)</small></p>
+	</footer>
+</body>
+</html>

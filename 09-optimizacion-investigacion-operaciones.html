@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Esto es un título y aquí se pone: Workbench de Investigación de Operaciones, Optimización y Sistemas Complejos</title>
+	<!-- #aquí se conecta con CSS: mapas de rutas logísticas, fronteras de Pareto y diagramas de bifurcación de sistemas no lineales -->
+	<!-- #aquí se conecta con JavaScript: WebAssembly (HiGHS / OR-Tools) o API solver Python (Gurobi / Pyomo / SciPy) para graficar la región factible -->
+</head>
+<body>
+	<header>
+		<nav aria-label="Navegación global">
+			<a href="index.html">&larr; Portal Maestro</a> |
+			<a href="08-mlops-despliegue-y-monitoreo-nube.html">&larr; Consola MLOps</a> |
+			<a href="10-bi-tableros-y-toma-decisiones.html">Siguiente: Tablero Ejecutivo BI &rarr;</a>
+		</nav>
+		<h1>Investigación de Operaciones, Optimización y Sistemas Complejos</h1>
+		<p>
+			Aplicación donde el Científico de Datos pasa de lo <em>predictivo</em> (¿qué pasará?) a lo <em>prescriptivo</em> (¿cuál es la decisión óptima sujeta a restricciones?),
+			combinando programación lineal/entera (<abbr title="Mixed-Integer Linear Programming">MILP</abbr>), sistemas dinámicos no lineales y simulaciones Monte Carlo.
+		</p>
+	</header>
+
+	<main>
+		<section aria-labelledby="modelo-milp">
+			<h2 id="modelo-milp">1. Formulación Matemática: Optimización Logística (MILP)</h2>
+			<!-- #aquí va el algoritmo: Método Simplex Dual + Branch-and-Bound / Cutting Planes (Google OR-Tools / HiGHS / Gurobi) -->
+			<p>Función Objetivo (Minimizar costo total de transporte y almacenamiento):</p>
+			<p>
+				<math display="block">
+					<mi>min</mi><mspace width="0.3em"/>
+					<mi>Z</mi><mo>=</mo>
+					<munderover><mo>&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover>
+					<munderover><mo>&#x2211;</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover>
+					<msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub>
+					<mo>+</mo>
+					<munderover><mo>&#x2211;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover>
+					<msub><mi>f</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub>
+				</math>
+			</p>
+			<p>Sujeto a restricciones de capacidad y demanda con <math><msub><mi>y</mi><mi>i</mi></msub><mo>&#x2208;</mo><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>}</mo></math> y <math><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x2265;</mo><mn>0</mn></math>.</p>
+
+			<form action="/solver/milp/run" method="post">
+				<fieldset>
+					<legend>Parámetros del Solver Prescriptivo</legend>
+					<p>
+						<label for="solver-engine">Solver:</label>
+						<select id="solver-engine" name="solver">
+							<option value="highs">HiGHS (Open Source MILP)</option>
+							<option value="cbc">COIN-OR CBC</option>
+							<option value="gurobi">Gurobi Optimizer</option>
+							<option value="nsga2">NSGA-II (Multi-objetivo Frontera de Pareto)</option>
+						</select>
+					</p>
+					<p>
+						<label for="mip-gap">Tolerancia MIP Gap (%):</label>
+						<input type="number" id="mip-gap" name="mip_gap" step="0.1" min="0" max="10" value="0.5">
+						<label for="time-limit">Límite de tiempo (segundos):</label>
+						<input type="number" id="time-limit" name="time_limit" min="1" max="3600" value="120">
+					</p>
+					<button type="submit">Resolver Plan Óptimo</button>
+				</fieldset>
+			</form>
+		</section>
+
+		<hr>
+
+		<section aria-labelledby="sistemas-complejos">
+			<h2 id="sistemas-complejos">2. Simulación de Sistemas No Lineales, Complejos y Monte Carlo</h2>
+			<!-- #aquí va el algoritmo: Simulación basada en Agentes (Agent-Based Modeling - Mesa/NetLogo) + Monte Carlo (10,000 trayectorias) + Dinámica SIR/Lotka-Volterra -->
+			<p>Ejemplo: Sistema Dinámico No Lineal (Epidemiología / Propagación de Adopción de Producto):</p>
+			<p>
+				<math display="block">
+					<mfrac><mrow><mi>d</mi><mi>S</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac>
+					<mo>=</mo>
+					<mo>-</mo><mi>&#x03B2;</mi><mfrac><mrow><mi>S</mi><mi>I</mi></mrow><mi>N</mi></mfrac>
+					<mo>,</mo><mspace width="1em"/>
+					<mfrac><mrow><mi>d</mi><mi>I</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac>
+					<mo>=</mo>
+					<mi>&#x03B2;</mi><mfrac><mrow><mi>S</mi><mi>I</mi></mrow><mi>N</mi></mfrac>
+					<mo>-</mo><mi>&#x03B3;</mi><mi>I</mi>
+				</math>
+			</p>
+			<table border="1">
+				<caption>Resultados de Simulación Monte Carlo (10,000 escenarios estocásticos)</caption>
+				<thead>
+					<tr>
+						<th scope="col">Escenario / Política</th>
+						<th scope="col">Valor Esperado (Media)</th>
+						<th scope="col">Percentil 5 (Peor Caso VaR 95%)</th>
+						<th scope="col">Percentil 95 (Mejor Caso)</th>
+						<th scope="col">Probabilidad de Quiebre de Stock</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row">Política Actual (Sin optimización)</th>
+						<td><data value="1420000">$1,420,000</data></td>
+						<td><data value="980000">$980,000</data></td>
+						<td><data value="1750000">$1,750,000</data></td>
+						<td><meter value="0.18" min="0" max="1">18%</meter> 18.0%</td>
+					</tr>
+					<tr>
+						<th scope="row">Política Óptima Estocástica (MILP + Buffer)</th>
+						<td><data value="1690000"><strong>$1,690,000</strong></data></td>
+						<td><data value="1390000"><strong>$1,390,000</strong></data></td>
+						<td><data value="1980000">$1,980,000</data></td>
+						<td><meter value="0.02" min="0" max="1">2%</meter> <strong>2.0%</strong></td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+	</main>
+
+	<footer>
+		<hr>
+		<p><small><a href="index.html">Portal Maestro</a> | Investigación de Operaciones y Sistemas Complejos (HTML5 Puro)</small></p>
+	</footer>
+</body>
+</html>
